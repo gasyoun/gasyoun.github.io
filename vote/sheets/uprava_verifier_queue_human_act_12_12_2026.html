@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="generator" content="csl-pyutil/0.25.1">
+<title>Очередь верификатора — карточки, которым нужен акт MG — 37 items</title>
+<style>
+  :root { color-scheme: dark; --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --text:#e6e6e6; --muted:#9aa0aa;
+          --accent:#5b8cff; --ok:#3fb950; --bad:#f85149; --defer:#d29922; --border:#2a2f3a; }
+  * { box-sizing: border-box; }
+  body { background:var(--bg); color:var(--text); font-family:-apple-system,Segoe UI,Roboto,sans-serif;
+         margin:0; padding:0 0 120px 0; }
+  header.top { position:sticky; top:0; z-index:10; background:var(--panel); border-bottom:1px solid var(--border);
+               padding:14px 20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+  header.top h1 { font-size:16px; margin:0; }
+  header.top .sub { color:var(--muted); font-size:12px; max-width:760px; }
+  .tally { display:flex; gap:14px; font-size:13px; }
+  .tally span.count { font-weight:700; }
+  .tally .approve { color:var(--ok); } .tally .reject { color:var(--bad); }
+  .tally .defer { color:var(--defer); } .tally .unvoted { color:var(--muted); }
+  .toolbar { padding:10px 20px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  button.dl { background:var(--accent); color:#fff; border:none; padding:8px 14px; border-radius:6px;
+              cursor:pointer; font-size:13px; }
+  button.dl:hover { opacity:.9; }
+  .filterbar { display:flex; gap:6px; flex-wrap:wrap; }
+  .filterbar button { background:var(--panel2); border:1px solid var(--border); color:var(--text);
+                       padding:6px 10px; border-radius:14px; font-size:12px; cursor:pointer; }
+  .filterbar button.active { border-color:var(--accent); color:var(--accent); }
+  main { max-width:980px; margin:0 auto; padding:10px 20px; }
+  .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:16px;
+          margin-bottom:16px; }
+  .card.voted-approve { border-left:4px solid var(--ok); }
+  .card.voted-reject { border-left:4px solid var(--bad); }
+  .card.voted-defer { border-left:4px solid var(--defer); }
+  .card header { display:flex; justify-content:space-between; align-items:baseline; }
+  .card .hw { font-size:18px; font-weight:700; }
+  .badge { font-size:11px; background:var(--panel2); padding:2px 8px; border-radius:10px;
+           margin-left:8px; color:var(--muted); }
+  .question { margin:8px 0 12px; font-size:14px; }
+  .panel { background:var(--panel2); border-radius:8px; padding:10px 12px; font-size:13px; margin-bottom:10px; }
+  .panel h4 { margin:0 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .panel pre { white-space:pre-wrap; word-break:break-word; margin:0; font-size:12px; line-height:1.45; }
+  .chip { display:inline-block; background:#263042; border-radius:5px; padding:2px 7px; margin:2px 3px 2px 0; font-size:12px; }
+  .muted { color:var(--muted); font-style:italic; }
+  .controls { display:flex; align-items:center; gap:8px; margin-top:4px; }
+  button.vote { border:1px solid var(--border); background:var(--panel2); color:var(--text);
+                padding:7px 12px; border-radius:6px; cursor:pointer; font-size:13px; }
+  button.vote.approve.active { background:var(--ok); border-color:var(--ok); color:#04240b; }
+  button.vote.reject.active { background:var(--bad); border-color:var(--bad); color:#2a0a08; }
+  button.vote.defer.active { background:var(--defer); border-color:var(--defer); color:#2a1d02; }
+  .vote-state { margin-left:6px; font-size:12px; color:var(--muted); }
+  textarea.note { width:100%; margin-top:10px; min-height:88px; background:#11141a !important; color:#e6e6e6 !important;
+                  -webkit-text-fill-color:#e6e6e6; border:1px solid var(--border); border-radius:6px; padding:8px; font-size:13px;
+                  font-family:inherit; resize:vertical; }
+  textarea.note::placeholder { color:var(--muted); opacity:1; }
+  footer.hint { max-width:980px; margin:20px auto; padding:0 20px; color:var(--muted); font-size:12px; }
+  kbd { background:#263042; border-radius:4px; padding:1px 5px; font-size:11px; }
+
+  .screening-banner { margin: 0 20px 12px; padding: 10px 14px; border-radius: 8px;
+    border: 1px solid var(--accent); background: #152033; font-size: 12px; line-height: 1.45;
+    color: var(--text); max-width: 980px; }
+  .screening-banner code { font-size: 11px; color: var(--accent); }
+  .screening-banner .sc-d { color: var(--defer); font-weight: 700; }
+
+  .idchip { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--muted);
+            background:var(--panel2); border:1px solid var(--border); padding:2px 7px;
+            border-radius:6px; user-select:all; }
+  .card header { gap:10px; }
+  .hw a.hwlink { color:inherit; text-decoration:underline dotted; text-underline-offset:3px; }
+  .hw a.hwlink:hover { color:var(--accent); }
+  mark.hl { background:#453407; color:#ffd75e; padding:0 2px; border-radius:3px; }
+  .savebanner { max-width:980px; margin:10px auto 0; padding:8px 20px; font-size:12.5px; }
+  .savebanner code { background:var(--panel2); border:1px solid var(--border); padding:1px 6px; border-radius:5px; }
+  .ratingrow { display:flex; align-items:center; gap:6px; margin-top:10px; flex-wrap:wrap; }
+  .ratinglabel { font-size:12px; color:var(--muted); margin-right:4px; }
+  button.rate { border:1px solid var(--border); background:var(--panel2); color:var(--text);
+                width:34px; padding:6px 0; border-radius:6px; cursor:pointer; font-size:13px; }
+  button.rate.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.rate.active.below { background:var(--defer); border-color:var(--defer); color:#2a1d02; }
+  .rate-state { font-size:12px; color:var(--muted); margin-left:4px; }
+  .badge-typology { border:1px solid var(--accent); color:var(--text); font-weight:600; }
+  :root { --fs:1.5; }
+  header.top h1 { font-size:calc(16px * var(--fs)) !important; }
+  header.top .sub { font-size:calc(12px * var(--fs)) !important; }
+  .tally, button.dl, button.vote, button.rate, textarea.note, .reject-label-select,
+  #strictReviewerWrap, #strictReviewerWrap input { font-size:calc(13px * var(--fs)) !important; }
+  .filterbar button, .fsctl button, .fsctl .fsval, .chip, .vote-state, .rate-state,
+  .ratinglabel, .rejectlabellabel, footer.hint, div.legend,
+  #strictReviewError { font-size:calc(12px * var(--fs)) !important; }
+  .card .hw { font-size:calc(18px * var(--fs)) !important; }
+  .badge, .panel h4, kbd, .idchip { font-size:calc(11px * var(--fs)) !important; }
+  .question { font-size:calc(14px * var(--fs)) !important; }
+  .panel { font-size:calc(13px * var(--fs)) !important; }
+  .panel pre { font-size:calc(13.5px * var(--fs)) !important; line-height:1.55; }
+  .panel .anatomy { font-size:calc(12.5px * var(--fs)) !important; }
+  .savebanner { font-size:calc(12.5px * var(--fs)) !important; }
+  .fsctl { display:flex; align-items:center; gap:4px; }
+  .fsctl button { background:var(--panel2); border:1px solid var(--border); color:var(--text);
+                  padding:6px 10px; border-radius:14px; cursor:pointer; line-height:1; }
+  .fsctl .fsval { color:var(--muted); min-width:3.4em; text-align:center; }
+  @media (max-width: 640px) {
+    header.top { padding: 10px 14px; flex-direction: column; align-items: stretch; }
+    header.top h1 { font-size: 15px; }
+    .tally { gap: 8px; font-size: 11px; }
+    .toolbar { padding: 8px 14px; }
+    main { padding: 8px 12px; }
+    .card { padding: 12px; }
+    .filterbar { flex-wrap: wrap; }
+    button.dl, button.vote, button.rate, .fsctl button, #saveBtn, #handinBtn, #pauseBtn {
+      min-height: 44px; min-width: 44px; padding: 10px 14px;
+    }
+    .controls { flex-wrap: wrap; }
+    .panel { padding: 8px 10px; }
+    textarea.note { min-height: 60px; }
+  }
+  .tally .time { color:var(--muted); }
+  .dl.handin { background:#243447; }
+  .tally .pausebtn { background:none; border:1px solid var(--border); color:var(--muted);
+                     border-radius:6px; padding:0 6px; margin-left:4px; cursor:pointer;
+                     font-size:inherit; font-family:inherit; line-height:1.6; }
+  .tally .pausebtn.on { color:#ffd479; border-color:#ffd479; }
+  .tally .time.paused { opacity:.45; }
+  .handin-said { color:var(--muted); font-size:12px; margin-left:10px; }
+  .card.kbd-active { outline:2px solid var(--accent); outline-offset:3px; }
+  .tally .tstate { color:var(--muted); font-size:.85em; margin-left:4px; }
+  .tally .tstate.idle { color:var(--defer); }
+  .flowprog { display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:12px; }
+  .flowprog .bar { display:inline-block; width:120px; height:6px; border-radius:3px;
+                   background:var(--panel2); border:1px solid var(--border); overflow:hidden; }
+  .flowprog .bar i { display:block; height:6px; background:var(--accent); width:0; }
+  .dl.flowundo { background:#243447; }
+  .flowtoast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%);
+               background:var(--panel2); border:1px solid var(--border); color:var(--text);
+               padding:8px 14px; border-radius:8px; font-size:13px; z-index:50;
+               opacity:0; pointer-events:none; transition:opacity .18s; }
+  .flowtoast.on { opacity:1; }
+  .voteprog { flex:1 0 100%; order:99; background:var(--panel);
+              border-top:1px solid var(--border); margin:6px -20px -14px; padding:8px 20px;
+              display:flex; align-items:center; gap:12px; font-size:12px; color:var(--muted); }
+  .voteprog .bar { flex:1 1 auto; height:8px; border-radius:4px; background:var(--panel2);
+                   border:1px solid var(--border); overflow:hidden; }
+  .voteprog .bar i { display:block; height:100%; width:0; background:var(--ok); transition:width .2s; }
+  .voteprog b { color:var(--text); font-weight:700; }
+  .voteprog .eta { white-space:nowrap; }
+  .votebar { position:sticky; bottom:0; z-index:9; background:var(--panel);
+             border-top:1px solid var(--border); padding:10px 20px; margin-top:24px;
+             display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .votebar .spacer { flex:1 1 auto; }
+  .card { scroll-margin-top:96px; }
+  @media (max-width: 640px) { .voteprog { padding:6px 12px; } .votebar { padding:8px 12px; } }
+  /* V18 intro collapse (MG 21-11-2026): the header intro folds into one
+     compact line; the HUD (tally) rides beside it, outside the fold. */
+  header.top details.intro-collapse { flex:1 1 340px; min-width:0; }
+  details.intro-collapse > summary {
+    list-style:none; cursor:pointer; font-size:13px; font-weight:600;
+    color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    padding:1px 0; user-select:none; }
+  details.intro-collapse > summary::-webkit-details-marker { display:none; }
+  details.intro-collapse > summary .intro-tri {
+    display:inline-block; width:.9em; color:var(--muted);
+    transition:transform .12s ease; }
+  details.intro-collapse[open] > summary .intro-tri { transform:rotate(90deg); }
+  details.intro-collapse .intro-body { margin-top:6px; }
+  @media print {
+    details.intro-collapse { flex:1 1 100%; }
+    details.intro-collapse > summary { white-space:normal; overflow:visible; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+<details class="intro-collapse">
+<summary><span class="intro-tri">&#9656;</span> Очередь верификатора — карточки, которым нужен акт MG (37 шт.)</summary>
+<div class="intro-body">
+    <h1>Очередь верификатора — карточки, которым нужен акт MG — 37 items</h1>
+    <div class="sub">Generated 12-12-2026 &middot; sheet_id <code>uprava-verifier-queue_human-act_12-12-2026</code> &middot; Живой пересчёт origin/main на 12-12-2026: 37 карточек — 20 названных человеческих актов и 17 scope-рулингов (запуск или архив). Ещё 3 close-строки — агентский ремонт, не ваши карточки.</div>
+    </div>
+  </details>
+  <div class="tally" id="tally">
+    <span class="approve">&#9989; <span class="count" id="c-approve">0</span></span>
+    <span class="reject">&#10060; <span class="count" id="c-reject">0</span></span>
+    <span class="defer">&#9208; <span class="count" id="c-defer">0</span></span>
+    <span class="time" title="active time on this sheet (while the tab is visible)">&#9201; <span class="count" id="t-total">0:00</span><span class="tstate" id="t-state"></span></span>
+    <button type="button" class="pausebtn" id="pauseBtn" title="pause the clock — a break is not review time">&#9208;</button>
+    <span class="unvoted">&#9711; <span class="count" id="c-unvoted">37</span></span>
+  </div>
+<div class="voteprog" id="voteProg"><span id="voteProgText"></span><span class="bar"><i id="voteProgBar"></i></span><span class="eta" id="voteProgEta"></span></div>
+</header>
+<aside class="screening-banner" role="status" data-screening="1"><strong>Screening (H1649)</strong> — only human-required cards are below. Off the plate: <span class="sc-a">deterministic 0</span> · <span class="sc-b">dataset lookup 0</span> · <span class="sc-c">agent adjudication 3</span> (total screened 3). Human cards: <span class="sc-d">37</span>. Evidence: <code>Uprava/reports/VERIFIER_QUEUE_HUMAN_ACT_CARDS_12-12-2026.md</code>. Rules: class-token + YGE close/stub split (board digest §5), gate human:* = a named human act, MG-owned, verifier FAIL/UNVERIFIED/DISAGREE = agent repair (MG 10-12-2026), not a card, stub with no human gate = scope ruling run-or-archive.</aside>
+<div class="savebanner">&#128229; Your export downloads as <code>uprava-verifier-queue_human-act_12-12-2026_decisions.json</code> &rarr; save it to <code>Uprava/review/uprava-verifier-queue_human-act_12-12-2026_decisions.json</code> (the <code>sheet_id</code> inside the file is <code>uprava-verifier-queue_human-act_12-12-2026</code> — that is how a later session knows which sheet these decisions belong to).</div>
+<div class="toolbar">
+  <button data-submit="1" class="dl" id="downloadBtn">Download decisions.json</button><button data-submit="1" class="dl handin" id="handinBtn" title="stop the clock and export the votes made so far; the rest stay saved in this browser">Hand in what I got</button><span class="handin-said" id="handinSaid"></span><button data-submit="1" class="dl" id="saveBtn" style="display:none;margin-left:8px">Save to folder…</button>
+  <div class="fsctl" title="text size — persists in this browser"><button type="button" id="fsDown" aria-label="smaller text">A&minus;</button><span class="fsval" id="fsVal"></span><button type="button" id="fsUp" aria-label="larger text">A+</button></div>
+  <button data-submit="1" type="button" class="dl flowundo" id="flowUndoBtn" title="undo the last decision (z)">&#8630; Undo</button>
+  <span class="flowprog" id="flowProg"><span class="bar"><i id="flowBar"></i></span><span id="flowProgText"></span><span id="flowEta"></span></span>
+  <div class="filterbar" id="filterbar"><button data-filter="all" class="active">all</button><button data-filter="human">Человеческий акт</button><button data-filter="scope">Запуск или архив</button><button data-filter="unvoted">unvoted only</button></div>
+</div>
+<main id="cards">
+
+  <section class="card" data-id="H4531" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H4531-Opus_RussianTranslation_pwg-ru-messages-batches-api-probe_10.09.26.md" target="_blank" rel="noopener">H4531 — акт: MG</a> <span class="badge">RussianTranslation</span><span class="badge">money</span><span class="badge">close</span><span class="badge">возраст 93 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H4531</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Anthropic Message Batches API bounded probe lane (budget pre-authorized 10-09-2026)<br><b><mark class="hl">Репозиторий</mark>:</b> RussianTranslation · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> close (<mark class="hl">есть</mark> <mark class="hl">исполнение</mark>) · <b>verifier: UNVERIFIED</b><br><b><mark class="hl">Возраст</mark>:</b> 93 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5026" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5026-Fable_Systema-Sanscriticum_student-story-drafts-from-activity-data_16.09.26.md" target="_blank" rel="noopener">H5026 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">data</span><span class="badge">stub</span><span class="badge">возраст 87 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5026</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Four dated before→after student-story drafts from activity data, consent notes for MG<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 87 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5263" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5263-Opus_SanskritLexicography_nkrya-c1-prompt-evidence-ab_22.09.26.md" target="_blank" rel="noopener">H5263 — акт: dispatch owed (spec unexecuted; cited PR is a deps bump, not delivery;…</a> <span class="badge">SanskritLexicography</span><span class="badge">money</span><span class="badge">stub</span><span class="badge">возраст 81 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5263</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> NKRYa evidence block in c1 PWG-RU prompts, A/B on one 5-card volume (&lt;=5 paid calls)<br><b><mark class="hl">Репозиторий</mark>:</b> SanskritLexicography · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 81 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG — dispatch owed (spec unexecuted; cited PR is a deps bump, not delivery; <mark class="hl">другой</mark> handoff 07-11)</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5334" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5334-Opus_csl-atlas_etymology-component-comparative-census_23.09.26.md" target="_blank" rel="noopener">H5334 — акт: dispatch owed (spec unexecuted; cited PR is triage noise, not delivery…</a> <span class="badge">csl-atlas</span><span class="badge">data</span><span class="badge">stub</span><span class="badge">возраст 80 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5334</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Etymology component - comparative treatment in PWG, MW and the indigenous vyutpatti<br><b><mark class="hl">Репозиторий</mark>:</b> csl-atlas · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 80 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG — dispatch owed (spec unexecuted; cited PR is triage noise, not delivery; <mark class="hl">другой</mark> handoff 07-11)</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5316" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5316-Fable_csl-atlas_a02-p2-sense-inheritance-pool-fold-author-pass_23.09.26.md" target="_blank" rel="noopener">H5316 — акт: MG</a> <span class="badge">csl-atlas</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 80 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5316</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> P2 sense inheritance to 5/5 - fold pool-adjudicated R2 rows and kappa, final author pass<br><b><mark class="hl">Репозиторий</mark>:</b> csl-atlas · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 80 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5313" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5313-OxAlpha_csl-observatory_obs-t-kappa-measure-fold-into-a31_23.09.26.md" target="_blank" rel="noopener">H5313 — акт: MG</a> <span class="badge">csl-observatory</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 80 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5313</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Measure OBS-T kappa from the second annotation and fold it into the P5 draft<br><b><mark class="hl">Репозиторий</mark>:</b> csl-observatory · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 80 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5294" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5294-Opus_Systema-Sanscriticum_reactivation-wave-b-send-tg-email-fallback_23.09.26.md" target="_blank" rel="noopener">H5294 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 80 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5294</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Reactivation wave B — the send: Telegram bot first, email fallback, rate limit + unsubscribe<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 80 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5464" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5464-Opus_SanskritLexicography_pwg-ru-c1-paid-wave-h5403vol-4-leases_24.09.26.md" target="_blank" rel="noopener">H5464 — акт: dispatch owed (spec unexecuted; cited PR is a follow-up cite, not deli…</a> <span class="badge">SanskritLexicography</span><span class="badge">money</span><span class="badge">stub</span><span class="badge">возраст 79 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5464</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> PWG-RU: paid c1 volume wave on the four staged h5403vol leases + its own cards/hour line ( residual)<br><b><mark class="hl">Репозиторий</mark>:</b> SanskritLexicography · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 79 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG — dispatch owed (spec unexecuted; cited PR is a follow-up cite, not delivery; <mark class="hl">другой</mark> handoff 07-11)</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5532" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5532-Codex_Systema-Sanscriticum_teacher-payroll-integrity-october-readiness_27.09.26.md" target="_blank" rel="noopener">H5532 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">money</span><span class="badge">close</span><span class="badge">возраст 76 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5532</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Teacher payroll integrity and 1 October readiness<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> close (<mark class="hl">есть</mark> <mark class="hl">исполнение</mark>) · <b>verifier: FAIL</b><br><b><mark class="hl">Возраст</mark>:</b> 76 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5709" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5709-GLM_Systema-Sanscriticum_weekly-student-question-analysis_02.10.26.md" target="_blank" rel="noopener">H5709 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">data</span><span class="badge">close</span><span class="badge">возраст 71 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5709</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Refresh Telegram question analysis and publish weekly student-friction report<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> close (<mark class="hl">есть</mark> <mark class="hl">исполнение</mark>) · <b>verifier: FAIL</b><br><b><mark class="hl">Возраст</mark>:</b> 71 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H7205" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H7205-OxAlpha_Systema-Sanscriticum_payroll-readiness-p0-export-and-exception-gates_22.10.26.md" target="_blank" rel="noopener">H7205 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">money</span><span class="badge">stub</span><span class="badge">возраст 51 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H7205</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Payroll readiness P0 hardening — export write-once and open-exception gating<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 51 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H7755" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H7755-GLM_claude-config_google-oauth-secret-rotate-purge_05.11.26.md" target="_blank" rel="noopener">H7755 — акт: MG</a> <span class="badge">claude-config</span><span class="badge">security</span><span class="badge">stub</span><span class="badge">возраст 37 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H7755</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Google <mark class="hl">авторизация</mark> <mark class="hl">по</mark> <mark class="hl">токену</mark> secret rotation and repository purge<br><b><mark class="hl">Репозиторий</mark>:</b> claude-config · <b><mark class="hl">Класс</mark>:</b> security · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 37 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H7996" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H7996-GLM_Systema-Sanscriticum_lapsed-payer-measured-pilot-review_10.11.26.md" target="_blank" rel="noopener">H7996 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">money</span><span class="badge">stub</span><span class="badge">возраст 32 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H7996</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Lapsed payer reactivation pilot readiness review<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 32 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H7994" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H7994-GLM_Uprava_main-product-economics-decision-review_10.11.26.md" target="_blank" rel="noopener">H7994 — акт: MG</a> <span class="badge">Uprava</span><span class="badge">money</span><span class="badge">stub</span><span class="badge">возраст 32 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H7994</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Main product list and advertising economics decision review<br><b><mark class="hl">Репозиторий</mark>:</b> Uprava · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 32 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H7993" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H7993-GLM_Systema-Sanscriticum_calendar-offer-trial-launch-review_10.11.26.md" target="_blank" rel="noopener">H7993 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">money</span><span class="badge">stub</span><span class="badge">возраст 32 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H7993</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Trial booking and course date launch review<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 32 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H7992" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H7992-GLM_Systema-Sanscriticum_access-membership-reconciliation-review_10.11.26.md" target="_blank" rel="noopener">H7992 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">money</span><span class="badge">stub</span><span class="badge">возраст 32 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H7992</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Student access and course membership reconciliation review<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 32 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H7991" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H7991-GLM_Systema-Sanscriticum_telegram-revocation-review-receipt_10.11.26.md" target="_blank" rel="noopener">H7991 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">security</span><span class="badge">stub</span><span class="badge">возраст 32 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H7991</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Telegram session revocation review and sanitized receipt<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> security · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 32 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8341" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8341-GLM_Uprava_gsd-editorial-acceptance-next-cycle_15.11.26.md" target="_blank" rel="noopener">H8341 — акт: authenticated-live-acceptance-access</a> <span class="badge">Uprava</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 27 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8341</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> RSS-<mark class="hl">бот</mark> <mark class="hl">через</mark> GSD: <mark class="hl">сквозная</mark> <mark class="hl">редакторская</mark> <mark class="hl">приёмка</mark><br><b><mark class="hl">Репозиторий</mark>:</b> Uprava · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 27 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:authenticated-live-acceptance-access</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8783" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8783-DeepSeek_SanskritLexicography_cologne-entry-census-v2-versioned-doi_02.12.26.md" target="_blank" rel="noopener">H8783 — акт: MG</a> <span class="badge">SanskritLexicography</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 10 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8783</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Align the Cologne entry census v2 artifact and DOI<br><b><mark class="hl">Репозиторий</mark>:</b> SanskritLexicography · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 10 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> DEEPSEEK</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8782" data-filt="human">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8782-DeepSeek_Systema-Sanscriticum_samskrte-telegram-daily-reserve-replenishment_02.12.26.md" target="_blank" rel="noopener">H8782 — акт: MG</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 10 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8782</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Replenish the samskrte Telegram daily publishing reserve<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 10 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> DEEPSEEK</p><p><b><mark class="hl">Держит</mark>:</b> <code>human:MG</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> MG <mark class="hl">совершает</mark> <mark class="hl">названный</mark> <mark class="hl">акт</mark> <mark class="hl">и</mark> <mark class="hl">разблокирует</mark> <mark class="hl">строку</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строка</mark> <mark class="hl">идёт</mark> <mark class="hl">на</mark> <mark class="hl">закрытие</mark> <mark class="hl">или</mark> <mark class="hl">запуск</mark> <mark class="hl">исполнителя</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">акт</mark> <mark class="hl">не</mark> <mark class="hl">будет</mark> <mark class="hl">исполнен</mark> → <mark class="hl">строку</mark> <mark class="hl">паркуем</mark>/<mark class="hl">архивируем</mark>, <mark class="hl">пул</mark> <mark class="hl">не</mark> <mark class="hl">держит</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H5404" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H5404-Opus_SanskritLexicography_pwg-ru-cohort-width2-parked-second-profile_24.09.26.md" target="_blank" rel="noopener">H5404 — архивировать stub: 60+ дней без исполнения</a> <span class="badge">SanskritLexicography</span><span class="badge">money</span><span class="badge">stub</span><span class="badge">возраст 79 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H5404</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> PWG-RU: cohort width 2 + check-D fork, PARKED until a second funded profile exists<br><b><mark class="hl">Репозиторий</mark>:</b> SanskritLexicography · <b><mark class="hl">Класс</mark>:</b> money · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 79 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>until:2026-11-30</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">архивировать</mark> stub: 60+ <mark class="hl">дней</mark> <mark class="hl">без</mark> <mark class="hl">исполнения</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">уходит</mark> <mark class="hl">в</mark> <mark class="hl">архив</mark>, <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">верификатора</mark> <mark class="hl">её</mark> <mark class="hl">больше</mark> <mark class="hl">нет</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">и</mark> <mark class="hl">продолжает</mark> <mark class="hl">считаться</mark> <mark class="hl">в</mark> §5.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H6401" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H6401-Opus_SamudraManthanam_nkrya-w9-1-ru-tagger-benchmark_10.10.26.md" target="_blank" rel="noopener">H6401 — архивировать stub: 60+ дней без исполнения</a> <span class="badge">SamudraManthanam</span><span class="badge">data</span><span class="badge">stub</span><span class="badge">возраст 63 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H6401</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> RU-side tagger benchmark on our corpus: replace the VKR 47% figure (W9.1)<br><b><mark class="hl">Репозиторий</mark>:</b> SamudraManthanam · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 63 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">архивировать</mark> stub: 60+ <mark class="hl">дней</mark> <mark class="hl">без</mark> <mark class="hl">исполнения</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">уходит</mark> <mark class="hl">в</mark> <mark class="hl">архив</mark>, <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">верификатора</mark> <mark class="hl">её</mark> <mark class="hl">больше</mark> <mark class="hl">нет</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">и</mark> <mark class="hl">продолжает</mark> <mark class="hl">считаться</mark> <mark class="hl">в</mark> §5.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H6372" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H6372-Opus_SamudraManthanam_nkrya-w8-fold-121-extras-refreeze_10.10.26.md" target="_blank" rel="noopener">H6372 — архивировать stub: 60+ дней без исполнения</a> <span class="badge">SamudraManthanam</span><span class="badge">data</span><span class="badge">stub</span><span class="badge">возраст 63 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H6372</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> NKRYa corpus: fold 121 post-report extras, re-freeze v1.1.0, re-deposit DOI (W8)<br><b><mark class="hl">Репозиторий</mark>:</b> SamudraManthanam · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 63 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">архивировать</mark> stub: 60+ <mark class="hl">дней</mark> <mark class="hl">без</mark> <mark class="hl">исполнения</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">уходит</mark> <mark class="hl">в</mark> <mark class="hl">архив</mark>, <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">верификатора</mark> <mark class="hl">её</mark> <mark class="hl">больше</mark> <mark class="hl">нет</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">и</mark> <mark class="hl">продолжает</mark> <mark class="hl">считаться</mark> <mark class="hl">в</mark> §5.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H6480" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H6480-Opus_RuWritingStyles_vja-archive-harvest-style-cards_11.10.26.md" target="_blank" rel="noopener">H6480 — архивировать stub: 60+ дней без исполнения</a> <span class="badge">RuWritingStyles</span><span class="badge">data</span><span class="badge">stub</span><span class="badge">возраст 62 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H6480</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> VJ full-run harvest -&gt; private corpus + vy-house-style card + council + per-school style-card wave<br><b><mark class="hl">Репозиторий</mark>:</b> RuWritingStyles · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 62 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">архивировать</mark> stub: 60+ <mark class="hl">дней</mark> <mark class="hl">без</mark> <mark class="hl">исполнения</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">уходит</mark> <mark class="hl">в</mark> <mark class="hl">архив</mark>, <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">верификатора</mark> <mark class="hl">её</mark> <mark class="hl">больше</mark> <mark class="hl">нет</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">и</mark> <mark class="hl">продолжает</mark> <mark class="hl">считаться</mark> <mark class="hl">в</mark> §5.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H6454" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H6454-Opus_SamudraManthanam_sanskritisms-vj-archive-and-variant-inventory_11.10.26.md" target="_blank" rel="noopener">H6454 — архивировать stub: 60+ дней без исполнения</a> <span class="badge">SamudraManthanam</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 62 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H6454</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> VJ archive prior-art pass + sanskritism variant inventory from the layer (Z-2)<br><b><mark class="hl">Репозиторий</mark>:</b> SamudraManthanam · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 62 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">архивировать</mark> stub: 60+ <mark class="hl">дней</mark> <mark class="hl">без</mark> <mark class="hl">исполнения</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">уходит</mark> <mark class="hl">в</mark> <mark class="hl">архив</mark>, <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">верификатора</mark> <mark class="hl">её</mark> <mark class="hl">больше</mark> <mark class="hl">нет</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">очереди</mark> <mark class="hl">и</mark> <mark class="hl">продолжает</mark> <mark class="hl">считаться</mark> <mark class="hl">в</mark> §5.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H7162" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H7162-OxAlpha_Uprava_rag-surface-census-registration_20.10.26.md" target="_blank" rel="noopener">H7162 — парк до месячного окна (не архив)</a> <span class="badge">Uprava</span><span class="badge">data</span><span class="badge">stub</span><span class="badge">возраст 53 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H7162</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Estate retrieval-<mark class="hl">поверхность</mark> census: register every RAG or answering <mark class="hl">поверхность</mark> so no sweep misses one again<br><b><mark class="hl">Репозиторий</mark>:</b> Uprava · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 53 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">парк</mark> <mark class="hl">до</mark> <mark class="hl">месячного</mark> <mark class="hl">окна</mark> (<mark class="hl">не</mark> <mark class="hl">архив</mark>).<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">сохраняется</mark>, <mark class="hl">но</mark> <mark class="hl">снимается</mark> <mark class="hl">с</mark> <mark class="hl">недельного</mark> <mark class="hl">пула</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">недельном</mark> <mark class="hl">пуле</mark> <mark class="hl">без</mark> <mark class="hl">исполнителя</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H7988" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H7988-GLM_Uprava_air-verify-relay-integrity-recovery_10.11.26.md" target="_blank" rel="noopener">H7988 — запустить исполнение по спеке в этом окне</a> <span class="badge">Uprava</span><span class="badge">data</span><span class="badge">stub</span><span class="badge">возраст 32 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H7988</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Air verification Git relay: preserve unique work and restore integrity<br><b><mark class="hl">Репозиторий</mark>:</b> Uprava · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 32 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">запустить</mark> <mark class="hl">исполнение</mark> <mark class="hl">по</mark> <mark class="hl">спеке</mark> <mark class="hl">в</mark> <mark class="hl">этом</mark> <mark class="hl">окне</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">получает</mark> <mark class="hl">исполнителя</mark>, <mark class="hl">затем</mark> <mark class="hl">обычный</mark> verifier-<mark class="hl">проход</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">открытым</mark>, <mark class="hl">но</mark> <mark class="hl">не</mark> <mark class="hl">запускается</mark> <mark class="hl">в</mark> <mark class="hl">этом</mark> <mark class="hl">окне</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8033" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8033-OxAlpha_SanskritGrammar_coordinated-transformations-frontier_11.11.26.md" target="_blank" rel="noopener">H8033 — парк: строка ждёт внешнего переноса, не MG-акт</a> <span class="badge">SanskritGrammar</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 31 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8033</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Prototype coordinated linguistic <mark class="hl">преобразования</mark> across reading views<br><b><mark class="hl">Репозиторий</mark>:</b> SanskritGrammar · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 31 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>external:near-term-reading-transfer-pass</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">парк</mark>: <mark class="hl">строка</mark> <mark class="hl">ждёт</mark> <mark class="hl">внешнего</mark> <mark class="hl">переноса</mark>, <mark class="hl">не</mark> MG-<mark class="hl">акт</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">снята</mark> <mark class="hl">с</mark> <mark class="hl">недельного</mark> <mark class="hl">пула</mark> <mark class="hl">до</mark> <mark class="hl">возврата</mark> <mark class="hl">внешнего</mark> <mark class="hl">результата</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">недельном</mark> <mark class="hl">пуле</mark>, <mark class="hl">хотя</mark> <mark class="hl">исполнить</mark> <mark class="hl">её</mark> <mark class="hl">нельзя</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8032" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8032-OxAlpha_SanskritGrammar_sentence-relations-reading-teaching_11.11.26.md" target="_blank" rel="noopener">H8032 — парк: строка ждёт внешнего переноса, не MG-акт</a> <span class="badge">SanskritGrammar</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 31 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8032</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Build the sentence relations and word order reading pilot<br><b><mark class="hl">Репозиторий</mark>:</b> SanskritGrammar · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 31 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>external:sandhi-transfer-pass</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">парк</mark>: <mark class="hl">строка</mark> <mark class="hl">ждёт</mark> <mark class="hl">внешнего</mark> <mark class="hl">переноса</mark>, <mark class="hl">не</mark> MG-<mark class="hl">акт</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">снята</mark> <mark class="hl">с</mark> <mark class="hl">недельного</mark> <mark class="hl">пула</mark> <mark class="hl">до</mark> <mark class="hl">возврата</mark> <mark class="hl">внешнего</mark> <mark class="hl">результата</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">недельном</mark> <mark class="hl">пуле</mark>, <mark class="hl">хотя</mark> <mark class="hl">исполнить</mark> <mark class="hl">её</mark> <mark class="hl">нельзя</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8031" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8031-OxAlpha_SanskritGrammar_sandhi-recognition-morphology-teaching_11.11.26.md" target="_blank" rel="noopener">H8031 — парк: строка ждёт внешнего переноса, не MG-акт</a> <span class="badge">SanskritGrammar</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 31 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8031</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Build the sandhi and morphology reading pilot after compound <mark class="hl">перенос</mark><br><b><mark class="hl">Репозиторий</mark>:</b> SanskritGrammar · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 31 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>external:compound-transfer-pass</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">парк</mark>: <mark class="hl">строка</mark> <mark class="hl">ждёт</mark> <mark class="hl">внешнего</mark> <mark class="hl">переноса</mark>, <mark class="hl">не</mark> MG-<mark class="hl">акт</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">снята</mark> <mark class="hl">с</mark> <mark class="hl">недельного</mark> <mark class="hl">пула</mark> <mark class="hl">до</mark> <mark class="hl">возврата</mark> <mark class="hl">внешнего</mark> <mark class="hl">результата</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">недельном</mark> <mark class="hl">пуле</mark>, <mark class="hl">хотя</mark> <mark class="hl">исполнить</mark> <mark class="hl">её</mark> <mark class="hl">нельзя</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8029" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8029-OxAlpha_SanskritGrammar_compound-context-translation-teaching_11.11.26.md" target="_blank" rel="noopener">H8029 — парк: строка ждёт внешнего переноса, не MG-акт</a> <span class="badge">SanskritGrammar</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 31 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8029</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Extend the compound trainer into sentence and translation lessons<br><b><mark class="hl">Репозиторий</mark>:</b> SanskritGrammar · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 31 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>external:reviewed-samasa-pack</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">парк</mark>: <mark class="hl">строка</mark> <mark class="hl">ждёт</mark> <mark class="hl">внешнего</mark> <mark class="hl">переноса</mark>, <mark class="hl">не</mark> MG-<mark class="hl">акт</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">снята</mark> <mark class="hl">с</mark> <mark class="hl">недельного</mark> <mark class="hl">пула</mark> <mark class="hl">до</mark> <mark class="hl">возврата</mark> <mark class="hl">внешнего</mark> <mark class="hl">результата</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">недельном</mark> <mark class="hl">пуле</mark>, <mark class="hl">хотя</mark> <mark class="hl">исполнить</mark> <mark class="hl">её</mark> <mark class="hl">нельзя</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8091" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8091-OxAlpha_claude-config_hook-audit-fixtures-argv-bounded-snippets_12.11.26.md" target="_blank" rel="noopener">H8091 — парк до месячного окна (не архив)</a> <span class="badge">claude-config</span><span class="badge">security</span><span class="badge">stub</span><span class="badge">возраст 30 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8091</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Complete hook emission fixtures and make audit execution preserve arguments and bounds<br><b><mark class="hl">Репозиторий</mark>:</b> claude-config · <b><mark class="hl">Класс</mark>:</b> security · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 30 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">парк</mark> <mark class="hl">до</mark> <mark class="hl">месячного</mark> <mark class="hl">окна</mark> (<mark class="hl">не</mark> <mark class="hl">архив</mark>).<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">сохраняется</mark>, <mark class="hl">но</mark> <mark class="hl">снимается</mark> <mark class="hl">с</mark> <mark class="hl">недельного</mark> <mark class="hl">пула</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">недельном</mark> <mark class="hl">пуле</mark> <mark class="hl">без</mark> <mark class="hl">исполнителя</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8496" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8496-GLM_Systema-Sanscriticum_lesson-ai-recap_20.11.26.md" target="_blank" rel="noopener">H8496 — запустить исполнение по спеке в этом окне</a> <span class="badge">Systema-Sanscriticum</span><span class="badge">publication</span><span class="badge">stub</span><span class="badge">возраст 22 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8496</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> AI-<mark class="hl">конспект</mark> <mark class="hl">занятия</mark>: <mark class="hl">пилот</mark> <mark class="hl">за</mark> <mark class="hl">флагом</mark>, <mark class="hl">куратор-гейт</mark> (<mark class="hl">заимствование</mark> №3)<br><b><mark class="hl">Репозиторий</mark>:</b> Systema-Sanscriticum · <b><mark class="hl">Класс</mark>:</b> publication · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 22 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> GLM</p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">запустить</mark> <mark class="hl">исполнение</mark> <mark class="hl">по</mark> <mark class="hl">спеке</mark> <mark class="hl">в</mark> <mark class="hl">этом</mark> <mark class="hl">окне</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">получает</mark> <mark class="hl">исполнителя</mark>, <mark class="hl">затем</mark> <mark class="hl">обычный</mark> verifier-<mark class="hl">проход</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">открытым</mark>, <mark class="hl">но</mark> <mark class="hl">не</mark> <mark class="hl">запускается</mark> <mark class="hl">в</mark> <mark class="hl">этом</mark> <mark class="hl">окне</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8752" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8752-DeepSeek_SamasaChakram_h8606-structured-frequency-canary_01.12.26.md" target="_blank" rel="noopener">H8752 — парк до месячного окна (не архив)</a> <span class="badge">SamasaChakram</span><span class="badge">data</span><span class="badge">stub</span><span class="badge">возраст 11 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8752</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> amendment — structured frequency canary (tag→count/share/source/denominator)<br><b><mark class="hl">Репозиторий</mark>:</b> SamasaChakram · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 11 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> DEEPSEEK</p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">парк</mark> <mark class="hl">до</mark> <mark class="hl">месячного</mark> <mark class="hl">окна</mark> (<mark class="hl">не</mark> <mark class="hl">архив</mark>).<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">сохраняется</mark>, <mark class="hl">но</mark> <mark class="hl">снимается</mark> <mark class="hl">с</mark> <mark class="hl">недельного</mark> <mark class="hl">пула</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">недельном</mark> <mark class="hl">пуле</mark> <mark class="hl">без</mark> <mark class="hl">исполнителя</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8803" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8803-MiMo_Uprava_lossproof-crypt-content-integrity_04.12.26.md" target="_blank" rel="noopener">H8803 — запустить исполнение по спеке в этом окне</a> <span class="badge">Uprava</span><span class="badge">data</span><span class="badge">stub</span><span class="badge">возраст 8 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8803</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> Require cryptographic readback before encrypted backup success or pruning<br><b><mark class="hl">Репозиторий</mark>:</b> Uprava · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 8 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> MIMO</p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">запустить</mark> <mark class="hl">исполнение</mark> <mark class="hl">по</mark> <mark class="hl">спеке</mark> <mark class="hl">в</mark> <mark class="hl">этом</mark> <mark class="hl">окне</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">получает</mark> <mark class="hl">исполнителя</mark>, <mark class="hl">затем</mark> <mark class="hl">обычный</mark> verifier-<mark class="hl">проход</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">открытым</mark>, <mark class="hl">но</mark> <mark class="hl">не</mark> <mark class="hl">запускается</mark> <mark class="hl">в</mark> <mark class="hl">этом</mark> <mark class="hl">окне</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8883" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8883-OxAlpha_Uprava_dec12-hook-exposure-writer-calendar-coverage_12.12.26.md" target="_blank" rel="noopener">H8883 — запустить исполнение по спеке в этом окне</a> <span class="badge">Uprava</span><span class="badge">data</span><span class="badge">unknown</span><span class="badge">возраст 0 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8883</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> <br><b><mark class="hl">Репозиторий</mark>:</b> Uprava · <b><mark class="hl">Класс</mark>:</b> data · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 0 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">запустить</mark> <mark class="hl">исполнение</mark> <mark class="hl">по</mark> <mark class="hl">спеке</mark> <mark class="hl">в</mark> <mark class="hl">этом</mark> <mark class="hl">окне</mark>.<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">получает</mark> <mark class="hl">исполнителя</mark>, <mark class="hl">затем</mark> <mark class="hl">обычный</mark> verifier-<mark class="hl">проход</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">открытым</mark>, <mark class="hl">но</mark> <mark class="hl">не</mark> <mark class="hl">запускается</mark> <mark class="hl">в</mark> <mark class="hl">этом</mark> <mark class="hl">окне</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+
+  <section class="card" data-id="H8882" data-filt="scope">
+    <header><div class="hw"><a class="hwlink" href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H8882-OxAlpha_claude-config_dec12-hook-runtime-trust-owner-reconcile_12.12.26.md" target="_blank" rel="noopener">H8882 — парк до месячного окна (не архив)</a> <span class="badge">claude-config</span><span class="badge">security</span><span class="badge">unknown</span><span class="badge">возраст 0 дн.</span></div><span class="idchip" title="card id — cite this id back when discussing this card">H8882</span></header>
+    <div class="question"><p><b><mark class="hl">Что</mark> <mark class="hl">это</mark>:</b> <br><b><mark class="hl">Репозиторий</mark>:</b> claude-config · <b><mark class="hl">Класс</mark>:</b> security · <b><mark class="hl">Состояние</mark>:</b> stub (<mark class="hl">не</mark> <mark class="hl">запускалась</mark>) · <b><mark class="hl">вердикта</mark> <mark class="hl">нет</mark></b><br><b><mark class="hl">Возраст</mark>:</b> 0 <mark class="hl">дн</mark>. · <b><mark class="hl">Исполнитель</mark>:</b> <mark class="hl">не</mark> <mark class="hl">определён</mark></p><p><b><mark class="hl">Держит</mark>:</b> <code>none</code></p><p><b><mark class="hl">Рекомендация</mark>:</b> <mark class="hl">парк</mark> <mark class="hl">до</mark> <mark class="hl">месячного</mark> <mark class="hl">окна</mark> (<mark class="hl">не</mark> <mark class="hl">архив</mark>).<br><b>✓ <mark class="hl">если</mark> <mark class="hl">да</mark>:</b> <mark class="hl">строка</mark> <mark class="hl">сохраняется</mark>, <mark class="hl">но</mark> <mark class="hl">снимается</mark> <mark class="hl">с</mark> <mark class="hl">недельного</mark> <mark class="hl">пула</mark>.<br><b>✕ <mark class="hl">если</mark> <mark class="hl">нет</mark>:</b> stub <mark class="hl">остаётся</mark> <mark class="hl">в</mark> <mark class="hl">недельном</mark> <mark class="hl">пуле</mark> <mark class="hl">без</mark> <mark class="hl">исполнителя</mark>.<br><b>⏸ <mark class="hl">если</mark> <mark class="hl">отложить</mark>:</b> <mark class="hl">ничего</mark> <mark class="hl">не</mark> <mark class="hl">меняется</mark>, <mark class="hl">карточка</mark> <mark class="hl">вернётся</mark> <mark class="hl">в</mark> <mark class="hl">следующее</mark> <mark class="hl">окно</mark>.</p></div>
+    
+    <div class="controls">
+      <button class="vote approve" data-vote="approve">&#9989; Выполнить рекомендацию</button>
+      <button class="vote reject" data-vote="reject">&#10060; Оставить как есть</button>
+      <button class="vote defer" data-vote="defer">&#9208; Defer</button>
+      <span class="vote-state">unvoted</span>
+    </div>
+    <textarea class="note" placeholder="Комментарий: частичное решение, условие или дата возврата"></textarea>
+  </section>
+</main>
+<div class="votebar" id="voteBar"><span class="spacer"></span></div>
+<footer class="hint">✓ = выполнить рекомендацию на карточке · ✕ = оставить как есть · ⏸ = отложить. Агентские FAIL-close сюда не входят: рулинг MG 10-12-2026 — это ремонт агента. Keyboard: <kbd>a</kbd> Выполнить рекомендацию &middot; <kbd>r</kbd> Оставить как есть
+  &middot; <kbd>d</kbd> defer &middot; <kbd>&darr;</kbd>/<kbd>&uarr;</kbd> next/prev. Votes autosave to
+  this browser's localStorage; click "Download decisions.json" when done (unvoted items export with
+  decision:null).</footer>
+<div class="legend" style="max-width:980px;margin:0 auto 20px;padding:0 20px;color:var(--muted);font-size:12px">
+  <b>Approve</b> = accept the proposed change/answer shown on the card (no separate "approve as-is" —
+  approving means agreeing as written). <b>Reject</b> = keep the current entry/answer unchanged.
+  <b>Defer</b> = not sure yet, decide later. The note field is for requesting a partial tweak instead
+  of an outright reject.
+</div>
+<script>
+(function () {
+  var SHEET_ID = "uprava-verifier-queue_human-act_12-12-2026";
+  var STORE_KEY = 'review-sheet:' + SHEET_ID;
+  var GENERATED = "12-12-2026";
+  var ids = ["H4531", "H5026", "H5263", "H5334", "H5316", "H5313", "H5294", "H5464", "H5532", "H5709", "H7205", "H7755", "H7996", "H7994", "H7993", "H7992", "H7991", "H8341", "H8783", "H8782", "H5404", "H6401", "H6372", "H6480", "H6454", "H7162", "H7988", "H8033", "H8032", "H8031", "H8029", "H8091", "H8496", "H8752", "H8803", "H8883", "H8882"];
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function tally() {
+    var c = { approve:0, reject:0, defer:0 };
+    ids.forEach(function (id) { var v = state[id] && state[id].decision; if (v && c.hasOwnProperty(v)) c[v]++; });
+    document.getElementById('c-approve').textContent = c.approve;
+    document.getElementById('c-reject').textContent = c.reject;
+    document.getElementById('c-defer').textContent = c.defer;
+    document.getElementById('c-unvoted').textContent = ids.length - c.approve - c.reject - c.defer;
+  }
+  function applyCardUI(card) {
+    var id = card.getAttribute('data-id'); var rec = state[id] || {};
+    card.classList.remove('voted-approve','voted-reject','voted-defer');
+    card.querySelectorAll('button.vote').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-vote') === rec.decision); });
+    card.querySelector('.vote-state').textContent = rec.decision ? rec.decision : 'unvoted';
+    if (rec.decision) card.classList.add('voted-' + rec.decision);
+    var ta = card.querySelector('textarea.note'); if (rec.note && !ta.value) ta.value = rec.note;
+  }
+  function save() { localStorage.setItem(STORE_KEY, JSON.stringify(state)); tally(); }
+  // H1523 residual / csl-pyutil#1 Part 1: always re-read the live textarea on vote
+  // and before export so a second vote click (or a missed `input` event) cannot
+  // drop a note that is still visible in the card.
+  function syncNoteFromDom(id) {
+    state[id] = state[id] || {};
+    var card = document.querySelector('.card[data-id="' + id + '"]');
+    if (!card) return;
+    var ta = card.querySelector('textarea.note');
+    if (ta) state[id].note = ta.value;
+  }
+  function vote(id, d) { syncNoteFromDom(id); state[id].decision = d; save(); }
+  function noteChange(id, t) { state[id] = state[id] || {}; state[id].note = t; save(); }
+  document.querySelectorAll('.card').forEach(function (card) {
+    var id = card.getAttribute('data-id'); applyCardUI(card);
+    card.querySelectorAll('button.vote').forEach(function (btn) {
+      btn.addEventListener('click', function () { vote(id, btn.getAttribute('data-vote')); applyCardUI(card); });
+    });
+    var ta = card.querySelector('textarea.note'); ta.addEventListener('input', function () { noteChange(id, ta.value); });
+  });
+  tally();
+  document.getElementById('downloadBtn').addEventListener('click', function () {
+    ids.forEach(function (id) { syncNoteFromDom(id); });
+    var decided = ids.filter(function (id) { return state[id] && state[id].decision; }).length;
+    var payload = { sheet_id: SHEET_ID, generated: "12-12-2026", decided: decided, time_total_seconds: __timeTotal(),
+      items: ids.map(function (id) { var rec = state[id] || {}; return { id: id, decision: rec.decision || null, note: rec.note || '', time_seconds: __timeFor(id) }; }) };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+    var url = URL.createObjectURL(blob); var a = document.createElement('a');
+    a.href = url; a.download = SHEET_ID + '_decisions.json'; document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+  });
+  var filterbar = document.getElementById('filterbar');
+  filterbar.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-filter]'); if (!btn) return;
+    filterbar.querySelectorAll('button').forEach(function (b) { b.classList.remove('active'); });
+    btn.classList.add('active'); var f = btn.getAttribute('data-filter');
+    document.querySelectorAll('.card').forEach(function (card) {
+      var show = true;
+      if (f === 'unvoted') { var id = card.getAttribute('data-id'); show = !(state[id] && state[id].decision); }
+      else if (f !== 'all') { show = card.getAttribute('data-filt') === f; }
+      card.style.display = show ? '' : 'none';
+    });
+  });
+  var cardsEl = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var activeIdx = 0;
+  function visibleCards() { return cardsEl.filter(function (c) { return c.style.display !== 'none'; }); }
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'TEXTAREA') return;
+    var vis = visibleCards(); if (!vis.length) return;
+    if (activeIdx >= vis.length) activeIdx = vis.length - 1;
+    var card = vis[activeIdx]; var id = card.getAttribute('data-id');
+    if (e.key === 'a') { vote(id, 'approve'); applyCardUI(card); }
+    else if (e.key === 'r') { vote(id, 'reject'); applyCardUI(card); }
+    else if (e.key === 'd') { vote(id, 'defer'); applyCardUI(card); }
+    else if (e.key === 'ArrowDown') { activeIdx = Math.min(activeIdx + 1, vis.length - 1); vis[activeIdx].scrollIntoView({behavior:'smooth',block:'start'}); }
+    else if (e.key === 'ArrowUp') { activeIdx = Math.max(activeIdx - 1, 0); vis[activeIdx].scrollIntoView({behavior:'smooth',block:'start'}); }
+    else return;
+    e.preventDefault();
+  });
+
+  var saveHandle = null, saveTimer = null, saveWritePending = 0;
+  var saveWriteChain = Promise.resolve();
+  var SAVE_SAVING = 'Saving…';
+  var SAVE_SAVED = 'Saved';
+  var SAVE_FAILED = 'Save failed — retry';
+  function exportPayload() {
+    if (typeof syncNoteFromDom === 'function') {
+      ids.forEach(function (id) { syncNoteFromDom(id); });
+    }
+    var decided = ids.filter(function (id) { return state[id] && state[id].decision; }).length;
+    var nowIso = new Date().toISOString();
+    return JSON.stringify({ sheet_id: SHEET_ID, generated: nowIso, reviewedAt: nowIso, decided: decided, time_total_seconds: __timeTotal(),
+      items: ids.map(function (id) { var rec = state[id] || {}; return { id: id, decision: rec.decision || null, note: rec.note || '', time_seconds: __timeFor(id) }; }) }, null, 2);
+  }
+  function flushAutosave() {
+    if (!saveHandle) return Promise.resolve(false);
+    clearTimeout(saveTimer);
+    var payload = exportPayload();
+    saveWritePending++;
+    var writeJob = saveWriteChain.then(function () {
+      return saveHandle.createWritable().then(function (writable) {
+        return writable.write(payload).then(function () { return writable.close(); });
+      });
+    });
+    var tracked = writeJob.then(function () {
+      saveWritePending--; return true;
+    }, function (error) {
+      saveWritePending--; throw error;
+    });
+    saveWriteChain = tracked.catch(function () {});
+    return tracked;
+  }
+  function saveStatus(message) {
+    var saveBtn = document.getElementById('saveBtn');
+    if (saveBtn) saveBtn.textContent = message;
+  }
+  function scheduleAutosave() {
+    if (!saveHandle) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      flushAutosave().then(function () { saveStatus(SAVE_SAVED); })
+        .catch(function () { saveStatus(SAVE_FAILED); });
+    }, 1000);
+  }
+  var _origSave = save;
+  save = function () { _origSave(); scheduleAutosave(); };
+  if (window.showSaveFilePicker) {
+    var saveBtn = document.getElementById('saveBtn');
+    saveBtn.style.display = '';
+    saveBtn.addEventListener('click', function () {
+      window.showSaveFilePicker({suggestedName: SHEET_ID + '_decisions.json'}).then(function (h) {
+        saveHandle = h; saveStatus(SAVE_SAVING); return flushAutosave();
+      }).then(function (saved) {
+        if (saved) saveStatus(SAVE_SAVED);
+      }).catch(function (error) {
+        if (!error || error.name !== 'AbortError') saveStatus(SAVE_FAILED);
+      });
+    });
+  }
+  window.addEventListener('beforeunload', function (event) {
+    if (!saveWritePending) return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
+
+  var FS_KEY = STORE_KEY + ':fs', FS_DEFAULT = 1.5;
+  function fsGet() {
+    var v = parseFloat(localStorage.getItem(FS_KEY));
+    return (isFinite(v) && v >= 0.7 && v <= 3) ? v : FS_DEFAULT;
+  }
+  function fsApply(v) {
+    document.documentElement.style.setProperty('--fs', String(v));
+    document.getElementById('fsVal').textContent = Math.round(v * 100) + '%';
+  }
+  function fsSet(v) {
+    v = Math.min(3, Math.max(0.7, Math.round(v * 10) / 10));
+    localStorage.setItem(FS_KEY, String(v)); fsApply(v);
+  }
+  fsApply(fsGet());
+  document.getElementById('fsDown').addEventListener('click', function () { fsSet(fsGet() - 0.1); });
+  document.getElementById('fsUp').addEventListener('click', function () { fsSet(fsGet() + 0.1); });
+
+  var TIME_KEY = STORE_KEY + ':timing';
+  var __timing = { total: 0, per: {} };
+  try {
+    var __t0 = JSON.parse(localStorage.getItem(TIME_KEY) || 'null');
+    if (__t0 && typeof __t0.total === 'number') __timing = __t0;
+  } catch (e) {}
+  if (!__timing.per) __timing.per = {};
+  function __timeFor(id) { return Math.round(__timing.per[id] || 0); }
+  function __timeTotal() { return Math.round(__timing.total || 0); }
+  function __timeFmt(s) {
+    s = Math.round(s); var m = Math.floor(s / 60);
+    return (m >= 60 ? Math.floor(m / 60) + ':' + ('0' + (m - Math.floor(m / 60) * 60)).slice(-2) : m)
+      + ':' + ('0' + (s - m * 60)).slice(-2);
+  }
+  function __timeShow() {
+    var el = document.getElementById('t-total');
+    if (el) el.textContent = __timeFmt(__timing.total);
+  }
+  var __timeLast = Date.now(), __timeDirty = 0;
+  var __timeCards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  function __timeActiveId() {
+    var mid = window.innerHeight / 2, best = null, bestd = Infinity;
+    for (var i = 0; i < __timeCards.length; i++) {
+      var c = __timeCards[i];
+      if (c.style.display === 'none') continue;
+      var r = c.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
+      var center = (Math.max(r.top, 0) + Math.min(r.bottom, window.innerHeight)) / 2;
+      var d = Math.abs(center - mid);
+      if (d < bestd) { bestd = d; best = c; }
+    }
+    return best ? best.getAttribute('data-id') : null;
+  }
+  function __timeFlush() {
+    try { localStorage.setItem(TIME_KEY, JSON.stringify(__timing)); } catch (e) {}
+  }
+  // V12 (H2858): the clock is stoppable. `paused` rides in the same persisted
+  // record as the totals, so a reviewer who pauses and closes the tab does not
+  // come back to a clock that ran all night.
+  var __timePaused = !!__timing.paused;
+  // V15 (H2887): a legacy record carries `paused` and no reason — read it as
+  // manual, so an auto-rearm can never lift a pause the curator set by hand.
+  var __timePauseReason = __timePaused ? (__timing.pause_reason || 'manual') : null;
+  function __timePauseSet(v, reason) {
+    __timePaused = !!v;
+    __timing.paused = __timePaused;
+    __timePauseReason = __timePaused ? (reason || 'manual') : null;
+    __timing.pause_reason = __timePauseReason;
+    __timeLast = Date.now(); __timeFlush();
+  }
+  setInterval(function () {
+    var now = Date.now(), dt = (now - __timeLast) / 1000;
+    __timeLast = now;
+    if (document.hidden || __timePaused || dt <= 0 || dt > 4) return;
+    __timing.total += dt;
+    var id = __timeActiveId();
+    if (id) __timing.per[id] = (__timing.per[id] || 0) + dt;
+    __timeDirty += dt;
+    if (__timeDirty >= 5) { __timeDirty = 0; __timeFlush(); }
+    __timeShow();
+  }, 1000);
+  document.addEventListener('visibilitychange', function () { __timeLast = Date.now(); });
+  window.addEventListener('beforeunload', __timeFlush);
+  __timeShow();
+
+  var HANDIN_SAID = 'handed in {n} of {total} — clock stopped, the rest stay saved in this browser';
+  var __handinBtn = document.getElementById('handinBtn');
+  var __handinSaid = document.getElementById('handinSaid');
+
+  var __pauseBtn = document.getElementById('pauseBtn');
+  function __pauseShow() {
+    __pauseBtn.classList.toggle('on', __timePaused);
+    __pauseBtn.innerHTML = __timePaused ? '&#9654;' : '&#9208;';
+    var chip = document.querySelector('.tally .time');
+    if (chip) chip.classList.toggle('paused', __timePaused);
+  }
+  __pauseBtn.addEventListener('click', function () { __timePauseSet(!__timePaused); __pauseShow(); });
+  __pauseShow();
+  __handinBtn.addEventListener('click', function () {
+    ids.forEach(function (id) { syncNoteFromDom(id); });
+    __timePauseSet(true, 'export'); __pauseShow();
+    var items = ids.map(function (id) {
+      var rec = state[id] || {};
+      var item = { id: id, decision: rec.decision || null };
+      item.note = rec.note || '';
+      item.time_seconds = __timeFor(id);
+      return item;
+    });
+    var decided = items.filter(function (it) { return !!it.decision; }).length;
+    var payload = { sheet_id: SHEET_ID, generated: GENERATED, decided: decided,
+      partial: true, complete: false, undecided: items.length - decided, items: items };
+    payload.time_total_seconds = __timeTotal();
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json' });
+    var url = URL.createObjectURL(blob); var a = document.createElement('a');
+    a.href = url; a.download = SHEET_ID + '_decisions_partial.json';
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a); URL.revokeObjectURL(url);
+    __handinSaid.textContent = HANDIN_SAID.replace('{n}', decided).replace('{total}', items.length);
+  });
+
+  // --- V15 session flow (H2887) ---------------------------------------------
+  var FLOW_IDLE_SECONDS = 90;
+  var FLOW_ETA = 'about {minutes} min left';
+  var FLOW_ETA_ROUGH = 'about {minutes} min left (rough)';
+  var FLOW_CLOCK_RUNNING = 'running';
+  var FLOW_CLOCK_PAUSED = 'paused';
+  var FLOW_CLOCK_IDLE = 'idle';
+  var FLOW_PROGRESS = 'decided {n} of {total}';
+  var FLOW_UNDO_SAID = 'undo: {id} back to {decision}';
+  var FLOW_UNDO_EMPTY = 'nothing to undo';
+  var FLOW_UNDO_NONE = 'no decision';
+  var FLOW_RESUMED = 'resumed at card {n} of {total}';
+  var __flowToast = document.getElementById('flowToast');
+  var __flowToastTimer = null;
+  function __flowSay(text) {
+    if (!__flowToast) return;
+    __flowToast.textContent = text;
+    __flowToast.classList.add('on');
+    clearTimeout(__flowToastTimer);
+    __flowToastTimer = setTimeout(function () { __flowToast.classList.remove('on'); }, 2600);
+  }
+  var __flowCenterId = __timeActiveId;
+  function __flowIdxOf(id) {
+    var vis = visibleCards();
+    for (var i = 0; i < vis.length; i++) {
+      if (vis[i].getAttribute('data-id') === id) return i;
+    }
+    return -1;
+  }
+  function __flowCardById(id) {
+    var found = null;
+    cardsEl.forEach(function (c) { if (c.getAttribute('data-id') === id) found = c; });
+    return found;
+  }
+  // The visible ring IS the target of a/r/d — that identity is the whole point
+  // of this layer, so nothing may move `activeIdx` without repainting.
+  function __flowPaint() {
+    cardsEl.forEach(function (c) { c.classList.remove('kbd-active'); });
+    var vis = visibleCards();
+    if (!vis.length) return;
+    if (activeIdx >= vis.length) activeIdx = vis.length - 1;
+    if (activeIdx < 0) activeIdx = 0;
+    vis[activeIdx].classList.add('kbd-active');
+  }
+  function __flowSync() {
+    var id = __flowCenterId();
+    if (id) { var at = __flowIdxOf(id); if (at !== -1) activeIdx = at; }
+    __flowPaint();
+  }
+  var __flowScrollTimer = null;
+  window.addEventListener('scroll', function () {
+    if (__flowScrollTimer) return;
+    __flowScrollTimer = setTimeout(function () { __flowScrollTimer = null; __flowSync(); }, 120);
+  });
+  // Both bars reset `activeIdx` to 0 as they re-filter; re-derive it from the
+  // viewport on the next tick, or defect 2 returns wearing a filter.
+  ['filterbar'].forEach(function (barId) {
+    var bar = document.getElementById(barId);
+    if (bar) bar.addEventListener('click', function () { setTimeout(__flowSync, 0); });
+  });
+  function __flowClockShow() {
+    var el = document.getElementById('t-state');
+    if (!el) return;
+    var label = FLOW_CLOCK_RUNNING;
+    if (__timePaused) label = (__timePauseReason === 'idle') ? FLOW_CLOCK_IDLE : FLOW_CLOCK_PAUSED;
+    el.textContent = label;
+    el.classList.toggle('idle', !!__timePaused && __timePauseReason === 'idle');
+  }
+  // The V12 ⏸ button drives the clock straight through __timePauseSet, so the
+  // three-state label has to ride along with V12's own repaint or it goes stale
+  // the moment the curator pauses by hand.
+  var __flowOrigPauseShow = __pauseShow;
+  __pauseShow = function () { __flowOrigPauseShow(); __flowClockShow(); };
+  var __flowIdleTimer = null;
+  function __flowIdleArm() {
+    clearTimeout(__flowIdleTimer);
+    __flowIdleTimer = setTimeout(function () {
+      if (__timePaused) return;
+      __timePauseSet(true, 'idle');
+    __pauseShow();
+      __flowClockShow();
+    }, FLOW_IDLE_SECONDS * 1000);
+  }
+  function __flowRearm() {
+    if (__timePaused && __timePauseReason !== 'manual') {
+      __timePauseSet(false);
+    __pauseShow();
+    }
+    __flowClockShow();
+    __flowIdleArm();
+  }
+  // The export GESTURES, caught in the capture phase on `document` so this runs
+  // before any handler bound to the buttons themselves — including the strict
+  // layer's, which calls stopImmediatePropagation() on its own element.
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest('#downloadBtn, #saveBtn, #handinBtn')) return;
+    __timePauseSet(true, 'export');
+    __pauseShow();
+    __flowClockShow();
+  }, true);
+  ['keydown', 'pointerdown', 'scroll'].forEach(function (evt) {
+    document.addEventListener(evt, function () { __flowRearm(); }, true);
+  });
+  var __flowUndoStack = [];
+  function __flowUndo() {
+    var last = __flowUndoStack.pop();
+    if (!last) { __flowSay(FLOW_UNDO_EMPTY); return; }
+    state[last.id] = state[last.id] || {};
+    if (last.prev) state[last.id].decision = last.prev;
+    else delete state[last.id].decision;
+    save();
+    var card = __flowCardById(last.id);
+    if (card) {
+      applyCardUI(card);
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var at = __flowIdxOf(last.id);
+      if (at !== -1) activeIdx = at;
+      __flowPaint();
+    }
+    __flowSay(FLOW_UNDO_SAID.replace('{id}', last.id)
+      .replace('{decision}', last.prev || FLOW_UNDO_NONE));
+  }
+  var __flowUndoBtn = document.getElementById('flowUndoBtn');
+  if (__flowUndoBtn) __flowUndoBtn.addEventListener('click', __flowUndo);
+  function __flowFirstUndecided() {
+    var vis = visibleCards();
+    for (var i = 0; i < vis.length; i++) {
+      var id = vis[i].getAttribute('data-id');
+      if (!(state[id] && state[id].decision)) return i;
+    }
+    return -1;
+  }
+  function __flowAdvance() {
+    var at = __flowFirstUndecided();
+    if (at === -1) { __flowPaint(); return; }
+    activeIdx = at;
+    visibleCards()[at].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    __flowPaint();
+  }
+  function __flowDecided() {
+    var n = 0;
+    ids.forEach(function (id) { if (state[id] && state[id].decision) n++; });
+    return n;
+  }
+  function __flowEtaText(decided, total) {
+    var secs = [];
+    ids.forEach(function (id) {
+      if (!(state[id] && state[id].decision)) return;
+      var s = __timing.per[id] || 0;
+      if (s > 0) secs.push(s);
+    });
+    if (!secs.length) return '';
+    secs.sort(function (a, b) { return a - b; });
+    var mid = Math.floor(secs.length / 2);
+    var med = (secs.length % 2) ? secs[mid] : (secs[mid - 1] + secs[mid]) / 2;
+    var left = Math.max(0, total - decided);
+    if (!left) return '';
+    var minutes = Math.max(1, Math.round(med * left / 60));
+    return (secs.length >= 5 ? FLOW_ETA : FLOW_ETA_ROUGH).replace('{minutes}', minutes);
+  }
+  function __flowProgress() {
+    var n = __flowDecided(), total = ids.length;
+    var txt = document.getElementById('flowProgText');
+    if (txt) txt.textContent = FLOW_PROGRESS.replace('{n}', n).replace('{total}', total);
+    var bar = document.getElementById('flowBar');
+    if (bar) bar.style.width = (total ? Math.round(100 * n / total) : 0) + '%';
+    var etaEl = document.getElementById('flowEta');
+    if (etaEl) etaEl.textContent = __flowEtaText(n, total);
+  }
+  var __flowOrigTally = tally;
+  tally = function () { __flowOrigTally(); __flowProgress(); };
+  var __flowOrigVote = vote;
+  vote = function (id, d) {
+    var rec = state[id] || {};
+    __flowUndoStack.push({ id: id, prev: rec.decision || null });
+    if (__flowUndoStack.length > 100) __flowUndoStack.shift();
+    __flowOrigVote(id, d);
+    __flowRearm();
+    __flowAdvance();
+  };
+  var __flowOrigNote = noteChange;
+  noteChange = function (id, t) { __flowOrigNote(id, t); __flowRearm(); };
+  document.addEventListener('keydown', function (e) {
+    if (e.target.tagName === 'TEXTAREA') return;
+    if (e.key === 'z' || e.key === 'Z') { __flowUndo(); e.preventDefault(); return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') __flowPaint();
+  });
+  __flowProgress();
+  __flowSync();
+  __flowClockShow();
+  __flowIdleArm();
+  (function () {
+    if (!__flowDecided()) return;
+    var at = __flowFirstUndecided();
+    if (at === -1) return;
+    var vis = visibleCards();
+    activeIdx = at;
+    vis[at].scrollIntoView({ block: 'start' });
+    __flowPaint();
+    __flowSay(FLOW_RESUMED.replace('{n}', at + 1).replace('{total}', vis.length));
+  })();
+
+  var VOTE_TOTAL = 0;
+  var VOTE_PROGRESS = '{n} of {total} across the whole sheet';
+  var VOTE_ETA = 'about {minutes} min left for all {total}';
+  var VOTE_ETA_ROUGH = 'about {minutes} min left for all {total} (rough)';
+  var VOTE_DONE = 'all {total} decided';
+  (function () {
+    var bar = document.getElementById('voteBar');
+    if (!bar) return;
+    // The build tagged exactly the submit controls this document actually has.
+    // Navigation (filters, facets, the type-scale control) is untagged and stays
+    // on top, where it is used BEFORE deciding.
+    var moved = document.querySelectorAll('[data-submit]');
+    for (var i = 0; i < moved.length; i++) bar.appendChild(moved[i]);
+  })();
+  // One record backs every pack of a packset — STORE_KEY and TIME_KEY are keyed
+  // on sheet_id, not on the pack — so this page can count and time the WHOLE
+  // instrument without loading a single other pack.
+  function __voteDecidedAll() {
+    var n = 0;
+    for (var k in state) {
+      if (Object.prototype.hasOwnProperty.call(state, k) && state[k] && state[k].decision) n++;
+    }
+    return n;
+  }
+  function __voteSecs() {
+    var per = (typeof __timing !== 'undefined' && __timing && __timing.per) ? __timing.per : null;
+    var out = [];
+    if (!per) return out;
+    for (var k in per) {
+      if (!Object.prototype.hasOwnProperty.call(per, k)) continue;
+      if (!(state[k] && state[k].decision)) continue;
+      if (per[k] > 0) out.push(per[k]);
+    }
+    return out;
+  }
+  function __voteEta(decided, total) {
+    var left = Math.max(0, total - decided);
+    if (!left) return VOTE_DONE.replace('{total}', total);
+    var secs = __voteSecs();
+    if (!secs.length) return '';
+    secs.sort(function (a, b) { return a - b; });
+    var mid = Math.floor(secs.length / 2);
+    var med = (secs.length % 2) ? secs[mid] : (secs[mid - 1] + secs[mid]) / 2;
+    var minutes = Math.max(1, Math.round(med * left / 60));
+    return (secs.length >= 5 ? VOTE_ETA : VOTE_ETA_ROUGH)
+      .replace('{minutes}', minutes).replace('{total}', total);
+  }
+  function __voteProgress() {
+    var total = VOTE_TOTAL || ids.length;
+    var n = VOTE_TOTAL ? __voteDecidedAll() : ids.filter(function (id) {
+      return state[id] && state[id].decision; }).length;
+    if (n > total) n = total;
+    var t = document.getElementById('voteProgText');
+    if (t) t.innerHTML = VOTE_PROGRESS.replace('{n}', '<b>' + n + '</b>')
+                                      .replace('{total}', '<b>' + total + '</b>');
+    var b = document.getElementById('voteProgBar');
+    if (b) b.style.width = (total ? Math.round(100 * n / total) : 0) + '%';
+    var e = document.getElementById('voteProgEta');
+    if (e) e.textContent = __voteEta(n, total);
+  }
+  var __voteOrigTally = tally;
+  tally = function () { __voteOrigTally(); __voteProgress(); };
+  __voteProgress();
+  // V18: a closed <details> hides its content at the UA level — no CSS rule
+  // can undo that — so paper/PDF keeps the full intro by opening the element
+  // around the print and restoring the collapsed state after it.
+  (function () {
+    var __icEl = document.querySelector('details.intro-collapse');
+    if (!__icEl) return;
+    var __icWasOpen = false;
+    window.addEventListener('beforeprint', function () {
+      __icWasOpen = __icEl.hasAttribute('open');
+      if (!__icWasOpen) __icEl.setAttribute('open', '');
+    });
+    window.addEventListener('afterprint', function () {
+      if (!__icWasOpen) __icEl.removeAttribute('open');
+    });
+  })();
+})();
+</script>
+<div class="flowtoast" id="flowToast" role="status"></div>
+</body>
+</html>
