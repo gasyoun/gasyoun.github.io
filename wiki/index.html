@@ -92,7 +92,7 @@
     <ul>
       <li><strong>Sanskrit vocabulary is overwhelmingly built, not borrowed.</strong> <a class="srclink" id="n1" href="#" target="_blank" rel="noopener noreferrer">1,576 compound entries</a> and <a class="srclink" id="n2" href="#" target="_blank" rel="noopener noreferrer">816 roots</a> dwarf the <a class="srclink" id="n3" href="#" target="_blank" rel="noopener noreferrer">55 Sanskritized Middle-Indo-Aryan</a> and 24 borrowed-back forms. Students often assume a received, monolithic lexicon; the data describes a generative engine.</li>
       <li><strong>Uncertainty is part of the subject.</strong> <a class="srclink" id="n4" href="#" target="_blank" rel="noopener noreferrer">447 entries have unknown etymology</a> — more than all vṛddhi derivatives — and sit beside 22 explicitly reconstructed (*) forms and 9 sound-symbolic ones.</li>
-      <li><strong>Borrowing is wide but shallow.</strong> There are 50 donor-language buckets under "borrowed terms", yet most are tiny; the largest origin families are <a class="srclink" id="n5" href="#" target="_blank" rel="noopener noreferrer">556 Proto-Indo-European root subcategories</a> and 106 PIE word subcategories.</li>
+      <li><strong>Borrowing is wide but shallow.</strong> There are 50 donor-language buckets under "borrowed terms", yet most are tiny. For comparison, see the <a class="srclink" id="n5" href="https://en.wiktionary.org/wiki/Category:Sanskrit_terms_by_Proto-Indo-European_root" target="_blank" rel="noopener noreferrer">Proto-Indo-European root category<span id="pie-root-count"></span></a> and the Proto-Indo-European word category<span id="pie-word-count"></span>.</li>
       <li><strong>Do not read these as percentages of Sanskrit.</strong> They are Wiktionary's curated category counts at snapshot time, not a corpus survey. They show editorial shape, which is exactly what makes them useful for teaching how taxonomies get built.</li>
       <li><strong>Avoid word clouds, force-directed graphs and sunbursts here.</strong> The 42 names are overlapping tags, not a hierarchy: one word can be a compound, a vṛddhi derivative and PIE-rooted at once. Any visual that forces a single tree misrepresents the data.</li>
     </ul>
@@ -110,6 +110,7 @@
 (function () {
   "use strict";
   var D = window.ETYMOLOGY;
+  if (!D || !Array.isArray(D.categories) || !D.categories.length) return;
   var T = ' target="_blank" rel="noopener noreferrer"';
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -118,6 +119,19 @@
   };
   var byName = {};
   D.categories.forEach(function (c) { byName[c.name] = c; });
+
+  [
+    ['pie-root-count', 'Sanskrit terms by Proto-Indo-European root', 'n5'],
+    ['pie-word-count', 'Sanskrit terms by Proto-Indo-European word']
+  ].forEach(function (note) {
+    var c = byName[note[1]];
+    if (!c) return;
+    if (note[2] && c.url) document.getElementById(note[2]).href = c.url;
+    if (Number.isInteger(c.c) && c.c >= 0) {
+      var unit = c.c === 1 ? 'subcategory' : 'subcategories';
+      document.getElementById(note[0]).textContent = ' (' + c.c.toLocaleString() + ' ' + unit + ')';
+    }
+  });
 
   document.title = 'Sanskrit terms by etymology — a teaching view';
   document.getElementById('snapid').textContent = D.snapshotId;
@@ -248,8 +262,7 @@
   [['n1', 'Sanskrit compound terms', '1,576 compound entries'],
    ['n2', 'Sanskrit roots', '816 roots'],
    ['n3', 'Sanskrit terms derived from Middle Indo-Aryan by Sanskritization', '55 Sanskritized Middle-Indo-Aryan'],
-   ['n4', 'Sanskrit terms with unknown etymologies', '447 entries have unknown etymology'],
-   ['n5', 'Sanskrit terms by Proto-Indo-European root', '556 Proto-Indo-European root subcategories']
+   ['n4', 'Sanskrit terms with unknown etymologies', '447 entries have unknown etymology']
   ].forEach(function (x) {
     var c = byName[x[1]];
     var el = document.getElementById(x[0]);
