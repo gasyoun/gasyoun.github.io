@@ -144,8 +144,9 @@
   var branches = ['all', 'Indo-Iranian', 'Hellenic', 'Italic', 'Germanic'];
   var branch = 'all';
   document.getElementById('branchtabs').innerHTML = branches.map(function (b) {
-    return '<button type="button" class="tab' + (b === 'all' ? ' on' : '') +
-      '" data-b="' + b + '">' + (b === 'all' ? 'All branches' : b) + '</button>';
+    var active = b === branch;
+    return '<button type="button" class="tab' + (active ? ' on' : '') +
+      '" data-b="' + b + '" aria-pressed="' + String(active) + '">' + (b === 'all' ? 'All branches' : b) + '</button>';
   }).join('');
   document.getElementById('branchkey').innerHTML = [
     '<span>Indo-Iranian: Sanskrit, Avestan, Proto-Indo-Iranian, Vedic Sanskrit</span>',
@@ -213,7 +214,11 @@
     var b = e.target.closest('.tab');
     if (!b) return;
     branch = b.getAttribute('data-b');
-    this.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t === b); });
+    this.querySelectorAll('.tab').forEach(function (t) {
+      var active = t === b;
+      t.classList.toggle('on', active);
+      t.setAttribute('aria-pressed', String(active));
+    });
     render();
   });
   document.getElementById('q').addEventListener('input', render);
