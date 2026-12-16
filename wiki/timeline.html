@@ -221,8 +221,9 @@
   ];
   var active = 'all';
   document.getElementById('tracktabs').innerHTML = TRACKS.map(function (t) {
-    return '<button type="button" class="tab' + (t.key === 'all' ? ' on' : '') +
-      '" data-t="' + t.key + '">' + t.name + '</button>';
+    var selected = t.key === active;
+    return '<button type="button" class="tab' + (selected ? ' on' : '') +
+      '" data-t="' + t.key + '" aria-pressed="' + String(selected) + '">' + t.name + '</button>';
   }).join('');
 
   function renderTimeline() {
@@ -258,7 +259,11 @@
     var b = e.target.closest('.tab');
     if (!b) return;
     active = b.getAttribute('data-t');
-    this.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t === b); });
+    this.querySelectorAll('.tab').forEach(function (t) {
+      var selected = t === b;
+      t.classList.toggle('on', selected);
+      t.setAttribute('aria-pressed', String(selected));
+    });
     renderTimeline();
   });
   renderTimeline();
