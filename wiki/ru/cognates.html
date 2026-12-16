@@ -148,8 +148,9 @@
   var branches = ['all', 'Indo-Iranian', 'Hellenic', 'Italic', 'Germanic'];
   var branchNow = 'all';
   document.getElementById('branchtabs').innerHTML = branches.map(function (b) {
-    return '<button type="button" class="tab' + (b === 'all' ? ' on' : '') +
-      '" data-b="' + b + '">' + (b === 'all' ? 'Все ветви' : branch(b)) + '</button>';
+    var active = b === branchNow;
+    return '<button type="button" class="tab' + (active ? ' on' : '') +
+      '" data-b="' + b + '" aria-pressed="' + String(active) + '">' + (b === 'all' ? 'Все ветви' : branch(b)) + '</button>';
   }).join('');
   document.getElementById('branchkey').innerHTML = [
     '<span>' + branch('Indo-Iranian') + ': ' + lang('Sanskrit') + ', ' + lang('Avestan') + ', ' + lang('Proto-Indo-Iranian') + ', ' + lang('Vedic Sanskrit') + '</span>',
@@ -219,7 +220,11 @@
     var b = e.target.closest('.tab');
     if (!b) return;
     branchNow = b.getAttribute('data-b');
-    this.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t === b); });
+    this.querySelectorAll('.tab').forEach(function (t) {
+      var active = t === b;
+      t.classList.toggle('on', active);
+      t.setAttribute('aria-pressed', String(active));
+    });
     render();
   });
   document.getElementById('q').addEventListener('input', render);
