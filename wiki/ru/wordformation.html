@@ -254,7 +254,7 @@
       var list = W.affixes.filter(function (a) {
         if (groupSel.value && a[6] !== groupSel.value) return false;
         if (!q) return true;
-        var hay = [a[0], a[1], a[2], a[3], a[4], a[5], a[6],
+        var hay = [a[0], a[1], a[2], a[3], a[4], a[5], tr(T.w_fn, a[5]), a[6],
                    (a[8] || []).map(function (e) { return e.join(' '); }).join(' ')]
                    .join(' ').toLowerCase();
         return hay.indexOf(q) > -1;
