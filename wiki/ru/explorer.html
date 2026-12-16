@@ -308,9 +308,10 @@
     var r = mode === 'words' ? filteredWords() : filteredBuckets();
     var n = r.list.length;
     count.textContent = (r.needle || lensSel.value || catSel.value !== '')
-      ? 'показано ' + n.toLocaleString() + ' из ' + (mode === 'words'
-          ? L.totals.uniqueWords.toLocaleString() + ' лемм'
-          : L.totals.nested.toLocaleString() + ' категорий-источников')
+      ? (mode === 'words'
+          ? 'показано ' + n.toLocaleString() + ' из ' + L.totals.uniqueWords.toLocaleString() + ' лемм'
+          : 'найдено ' + r.list.reduce(function (total, group) { return total + group.items.length; }, 0).toLocaleString() +
+            ' из ' + L.totals.nested.toLocaleString() + ' категорий-источников')
       : '';
     if (!n) {
       res.innerHTML = '<div class="wordlist"><div class="empty">Ничего не найдено. Попробуйте более короткий запрос или сбросьте фильтры призмы и категории.</div></div>';
