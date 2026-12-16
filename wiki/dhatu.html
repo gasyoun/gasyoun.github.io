@@ -251,7 +251,16 @@
         T.d_more + '</button>'
       : '<span>' + T.d_all_shown + ' ' + n.toLocaleString() + ' ' + T.d_roots_shown + '</span>';
     var b = document.getElementById('more');
-    if (b) b.addEventListener('click', function () { page++; render(); });
+    if (b) b.addEventListener('click', function () {
+      page++;
+      render();
+      // The render replaces the button, so resume at the first newly shown row.
+      var firstNewRow = res.querySelectorAll('tbody tr')[slice.length];
+      if (firstNewRow) {
+        firstNewRow.tabIndex = -1;
+        firstNewRow.focus();
+      }
+    });
   }
   ['q', 'filter', 'sort'].forEach(function (id) {
     var el = document.getElementById(id);
