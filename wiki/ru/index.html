@@ -236,7 +236,9 @@
   function setGrade(i) {
     var g = D.grades[i];
     vb.querySelectorAll('.vbtn').forEach(function (b) {
-      b.classList.toggle('on', Number(b.getAttribute('data-i')) === i);
+      var selected = Number(b.getAttribute('data-i')) === i;
+      b.classList.toggle('on', selected);
+      b.setAttribute('aria-pressed', String(selected));
     });
     document.getElementById('grades').innerHTML =
       gradeCard(R.gradeLabel[0], g.zero, R.gradeNote, '') +
