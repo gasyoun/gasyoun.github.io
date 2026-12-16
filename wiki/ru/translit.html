@@ -73,7 +73,7 @@
     <a href="archive/">Архив</a>
   </div>
   <a class="src ext" id="navsrc" href="https://en.wiktionary.org/wiki/Category:Sanskrit_terms_by_etymology" target="_blank" rel="noopener noreferrer">Оригинал в Wiktionary</a>
-  <span class="langsw" aria-label="Язык издания"><a href="../index.html" lang="en" hreflang="en" title="English edition">EN</a><span class="on" lang="ru">RU</span></span>
+  <span class="langsw" aria-label="Язык издания"><a href="../translit.html" lang="en" hreflang="en" title="English edition">EN</a><span class="on" lang="ru">RU</span></span>
 </nav>
 
 <header class="masthead">
@@ -386,5 +386,17 @@
 </footer>
 
 </div>
+<script>
+(function () {
+  var link = document.querySelector('.langsw a[hreflang]');
+  if (!link) return;
+  var baseHref = link.getAttribute('href');
+  function syncGlossaryLink() {
+    link.setAttribute('href', baseHref + (window.location.hash === '#glossary' ? '#glossary' : ''));
+  }
+  syncGlossaryLink();
+  window.addEventListener('hashchange', syncGlossaryLink);
+})();
+</script>
 </body>
 </html>
