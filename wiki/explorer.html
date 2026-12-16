@@ -322,9 +322,10 @@
     var r = mode === 'words' ? filteredWords() : filteredBuckets();
     var n = r.list.length;
     count.textContent = (r.needle || lensSel.value || catSel.value !== '')
-      ? n.toLocaleString() + ' of ' + (mode === 'words'
-          ? L.totals.uniqueWords.toLocaleString() + ' lemmata'
-          : L.totals.nested.toLocaleString() + ' buckets') + ' shown'
+      ? (mode === 'words'
+          ? n.toLocaleString() + ' of ' + L.totals.uniqueWords.toLocaleString() + ' lemmata shown'
+          : r.list.reduce(function (total, group) { return total + group.items.length; }, 0).toLocaleString() +
+            ' of ' + L.totals.nested.toLocaleString() + ' source buckets match')
       : '';
     if (!n) {
       res.innerHTML = '<div class="wordlist"><div class="empty">Nothing matches. Try a shorter search, or clear the lens and category filters.</div></div>';
