@@ -47,7 +47,11 @@ jobs:
                   campus["test_nominal_dashboard_points_to_the_live_visualdcs_page"]
               ),
           ])
-          for filename in ("test_explorer_bucket_counts.py", "test_cognate_branch_state.py"):
+          for filename in (
+              "test_explorer_bucket_counts.py",
+              "test_cognate_branch_state.py",
+              "test_wiki_teaching_counts.py",
+          ):
               tests = unittest.defaultTestLoader.discover("tests", pattern=filename)
               if not tests.countTestCases():
                   raise SystemExit(f"No tests found in {filename}")
