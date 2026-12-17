@@ -3,6 +3,8 @@ Allow: /$
 Allow: /llms.txt
 Allow: /estate/
 Allow: /handoff-status/
+Allow: /BookIndex/index.html$
+Allow: /BookIndex/aaz-index.html$
 Disallow: /vote/
 Disallow: /
 
