@@ -93,7 +93,7 @@
     <ul>
       <li><strong>Лексика санскрита по преимуществу создаётся, а не заимствуется.</strong> <a class="srclink" id="n1" href="#" target="_blank" rel="noopener noreferrer">1 576 сложных слов</a> и <a class="srclink" id="n2" href="#" target="_blank" rel="noopener noreferrer">816 корней</a> намного превосходят <a class="srclink" id="n3" href="#" target="_blank" rel="noopener noreferrer">55 санскритизированных среднеиндоарийских</a> и 24 возвратных заимствования. Студенты часто представляют словарь как некий полученный готовым монолит; данные описывают порождающий механизм.</li>
       <li><strong>Неопределённость — часть предмета.</strong> <a class="srclink" id="n4" href="#" target="_blank" rel="noopener noreferrer">У 447 статей этимология неизвестна</a> — больше, чем всех производных вриддхи, — и рядом с ними 22 явно реконструированные (*) формы и 9 звукоизобразительных.</li>
-      <li><strong>Заимствования широки, но неглубоки.</strong> Под «заимствованиями» 50 языков-источников, но почти все они малы; крупнейшие семьи происхождения — <a class="srclink" id="n5" href="#" target="_blank" rel="noopener noreferrer">556 подкатегорий праиндоевропейских корней</a> и 106 подкатегорий праиндоевропейских слов.</li>
+      <li><strong>Заимствования широки, но неглубоки.</strong> Под «заимствованиями» 50 языков-источников, но почти все они малы. Для сравнения: <a class="srclink" id="n5" href="https://en.wiktionary.org/wiki/Category:Sanskrit_terms_by_Proto-Indo-European_root" target="_blank" rel="noopener noreferrer">категория праиндоевропейских корней<span id="pie-root-count"></span></a> и категория праиндоевропейских слов<span id="pie-word-count"></span>.</li>
       <li><strong>Не читайте эти числа как проценты от санскритского словаря.</strong> Это отобранные редакторами Wiktionary количества категорий на момент снимка, а не обследование корпуса. Они показывают устройство классификации — именно поэтому и полезны для обучения тому, как классификации создаются.</li>
       <li><strong>Избегайте здесь облаков слов, графов с силами и солнечных диаграмм.</strong> 42 названия — пересекающиеся метки, а не иерархия: одно слово может быть одновременно сложным, производным вриддхи и возведённым к праиндоевропейскому корню. Любая визуализация, навязывающая единое дерево, искажает данные.</li>
     </ul>
@@ -112,6 +112,7 @@
 (function () {
   "use strict";
   var D = window.ETYMOLOGY, R = window.WIKI_RU;
+  if (!D || !R || !Array.isArray(D.categories) || !D.categories.length) return;
   var T = ' target="_blank" rel="noopener noreferrer"';
   var esc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
@@ -123,6 +124,18 @@
   function orig(name) { return '<span class="orig">' + esc(name) + '</span>'; }
   var byName = {};
   D.categories.forEach(function (c) { byName[c.name] = c; });
+
+  [
+    ['pie-root-count', 'Sanskrit terms by Proto-Indo-European root', 'n5'],
+    ['pie-word-count', 'Sanskrit terms by Proto-Indo-European word']
+  ].forEach(function (note) {
+    var c = byName[note[1]];
+    if (!c) return;
+    if (note[2] && c.url) document.getElementById(note[2]).href = c.url;
+    if (Number.isInteger(c.c) && c.c >= 0) {
+      document.getElementById(note[0]).textContent = ' (подкатегорий: ' + c.c.toLocaleString('ru-RU') + ')';
+    }
+  });
 
   document.getElementById('snapid').textContent = D.snapshotId;
   document.getElementById('snapdate').textContent = D.fetchedAtUtc;
@@ -268,8 +281,7 @@
   [['n1', 'Sanskrit compound terms', '1 576 сложных слов'],
    ['n2', 'Sanskrit roots', '816 корней'],
    ['n3', 'Sanskrit terms derived from Middle Indo-Aryan by Sanskritization', '55 санскритизированных среднеиндоарийских'],
-   ['n4', 'Sanskrit terms with unknown etymologies', 'У 447 статей этимология неизвестна'],
-   ['n5', 'Sanskrit terms by Proto-Indo-European root', '556 подкатегорий праиндоевропейских корней']
+   ['n4', 'Sanskrit terms with unknown etymologies', 'У 447 статей этимология неизвестна']
   ].forEach(function (x) {
     var c = byName[x[1]];
     var el = document.getElementById(x[0]);
