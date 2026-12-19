@@ -358,5 +358,17 @@
 </footer>
 
 </div>
+<script>
+(function () {
+  var link = document.querySelector('.langsw a[hreflang]');
+  if (!link) return;
+  var baseHref = link.getAttribute('href');
+  function syncGlossaryLink() {
+    link.setAttribute('href', baseHref + (window.location.hash === '#glossary' ? '#glossary' : ''));
+  }
+  syncGlossaryLink();
+  window.addEventListener('hashchange', syncGlossaryLink);
+})();
+</script>
 </body>
 </html>
