@@ -49,9 +49,9 @@
   <div class="fsrcbar" id="srcbar"></div>
   <div class="toolbar" style="margin-top:22px">
     <span class="tabs" id="viewtabs">
-      <button type="button" class="tab on" data-view="affixes">Pratyaya</button>
-      <button type="button" class="tab" data-view="samasa">Samāsa</button>
-      <button type="button" class="tab" data-view="compounds">Compounds</button>
+      <button type="button" class="tab on" data-view="affixes" aria-pressed="true">Pratyaya</button>
+      <button type="button" class="tab" data-view="samasa" aria-pressed="false">Samāsa</button>
+      <button type="button" class="tab" data-view="compounds" aria-pressed="false">Compounds</button>
     </span>
     <input type="search" id="q" placeholder="Search an affix, a function, a samāsa term…" aria-label="Search word formation">
     <select id="group" aria-label="All groups"></select>
@@ -290,7 +290,11 @@
     var b = e.target.closest('.tab');
     if (!b) return;
     view = b.getAttribute('data-view') || 'affixes';
-    this.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t === b); });
+    this.querySelectorAll('.tab').forEach(function (t) {
+      var selected = t === b;
+      t.classList.toggle('on', selected);
+      t.setAttribute('aria-pressed', String(selected));
+    });
     document.getElementById('q').value = '';
     render();
   });
