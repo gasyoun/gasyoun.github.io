@@ -1,42 +1,111 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>Бюлер — урок 31 (XXXI, числительные): регистры для людей</title><style>
-  body { font-family: Georgia, 'Times New Roman', serif; max-width: 1200px; margin: 1.5rem auto; padding: 0 1.2rem 4rem; color: #1a1a1a; background: #faf7f2; line-height: 1.5; }
+<title>Бюлер — урок 31 (XXXI, числительные): наводящие вопросы, деревья, разбор</title><style>
+  body { font-family: Georgia, 'Times New Roman', serif; max-width: 1000px; margin: 1.5rem auto; padding: 0 1.2rem 4rem; color: #1a1a1a; background: #faf7f2; line-height: 1.55; }
   h1 { font-size: 1.6rem; border-bottom: 3px solid #d4620a; padding-bottom: .4rem; }
-  h2 { color: #8a3d00; }
+  h2 { color: #8a3d00; margin-top: 2rem; }
+  h3 { color: #a34d00; }
   .meta { color: #666; font-size: .95rem; }
-  .bar { position: sticky; top: 0; background: #faf7f2; padding: .7rem 0; border-bottom: 1px solid #e4d9c8; z-index: 5; display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
-  .bar button, .bar a.t { background: #fff; border: 1px solid #d8cdbb; border-radius: 16px; padding: .35rem .8rem; font-size: .9rem; cursor: pointer; text-decoration: none; color: #1a1a1a; }
-  .bar button.on { background: #d4620a; color: #fff; border-color: #d4620a; }
-  .tablewrap { overflow-x: auto; }
-  table { border-collapse: collapse; width: 100%; font-size: .85rem; font-family: -apple-system, Segoe UI, Roboto, sans-serif; }
-  th { position: sticky; top: 52px; background: #efe7d8; text-align: left; }
-  th, td { border: 1px solid #e0d5c2; padding: .35rem .5rem; vertical-align: top; }
-  tbody tr:nth-child(even) { background: #fffdf9; }
-  tbody tr.hide { display: none; }
-  code { background: #efe7d8; padding: 0 .25rem; border-radius: 3px; font-size: .9em; }
-  a { color: #a34d00; }
-  .warn { background: #fdf3e7; border: 1px solid #ecd2ac; border-radius: 8px; padding: .8rem 1.1rem; }
+  .sa { font-size: 1.25rem; }
+  .q { background: #fff; border: 1px solid #e4d9c8; border-left: 4px solid #d4620a; border-radius: 8px; padding: .7rem 1rem; margin: .8rem 0; }
+  .q b.qi { color: #a34d00; }
+  .q .a { display: block; margin-top: .35rem; color: #444; font-size: .95rem; }
+  .q .a::before { content: 'Ожидаемый ответ: '; color: #8a3d00; font-weight: bold; }
+  .hb { display: inline-block; background: #efe7d8; border-radius: 4px; padding: 0 .35rem; font-size: .82em; white-space: nowrap; }
+  .tree { background: #fff; border: 1px solid #e4d9c8; border-radius: 8px; padding: 1rem; margin: 1rem 0; overflow-x: auto; }
+  .tree svg text.w { font-family: 'Noto Sans Devanagari', Georgia, serif; font-size: 17px; fill: #1a1a1a; }
+  .tree svg text.tr { font-family: -apple-system, Segoe UI, Roboto, sans-serif; font-size: 12px; fill: #8a3d00; }
+  .tree svg text.q { font-family: -apple-system, Segoe UI, Roboto, sans-serif; font-size: 11px; fill: #666; font-style: italic; }
+  .tree svg line { stroke: #b8a88f; stroke-width: 1.5; }
+  .tree svg rect { fill: #fdf9f1; stroke: #d8cdbb; rx: 6; }
   details { border: 1px solid #e4d9c8; border-radius: 8px; padding: .6rem 1rem; margin: 1rem 0; background: #fff; }
   summary { cursor: pointer; font-weight: bold; color: #8a3d00; }
+  code { background: #efe7d8; padding: 0 .25rem; border-radius: 3px; font-size: .9em; }
+  a { color: #a34d00; }
+  table { border-collapse: collapse; font-size: .85rem; }
+  th, td { border: 1px solid #e0d5c2; padding: .3rem .5rem; vertical-align: top; text-align: left; }
+  th { background: #efe7d8; }
 </style></head><body>
-<h1>Урок 31 (XXXI «Имена числительные») — регистры</h1>
-<p class="meta">sanskritgrammar · собрано 22-12-2026 · источники: LessonXxxi.php, acceptance-XXXI.md, typed_link_buhler_lessons.tsv, errata.yml</p>
+<h1>Урок 31 (XXXI «Имена числительные») — учительская разработка</h1>
+<p class="meta">Наводящие вопросы → синтаксические деревья → разбор по падежным вопросам. Живые предложения — Knauer, фразы №8 (§§ 85–98), годовые формулы Шаков. Источник страницы урока: Systema <code>LessonXxxi.php</code>; клейма — регистр Бюлера. 22-12-2026</p>
 
-<h2>1. Клейма урока — все 7 TRUE, OVERSTATED нет</h2>
-<div class="tablewrap"><table>
-<thead><tr><th>ID</th><th>Факт-вердикт</th><th>Формулировка Бюлера</th></tr></thead>
-<tbody><tr><td><b>HB-246</b></td><td>✅ TRUE</td><td>eka (f. ā) в ед. и мн. ч. («некоторые») склоняется подобно sarva.</td></tr><tr><td><b>HB-247</b></td><td>✅ TRUE</td><td>pañcan, saptan, navan и составные на daśan: N. V. Acc. pañca, I. pañcabhiḥ, D. Abl. pañcabhyaḥ, G. pañcānām, L. pañcasu.</td></tr><tr><td><b>HB-248</b></td><td>✅ TRUE</td><td>aṣṭan может следовать pañcan или давать aṣṭau / aṣṭābhiḥ / aṣṭābhyaḥ / aṣṭānām / aṣṭāsu.</td></tr><tr><td><b>HB-249</b></td><td>✅ TRUE</td><td>Количественные на i и t — существительные женского рода; śata, sahasra, lakṣa на a следуют phala.</td></tr><tr><td><b>HB-250</b></td><td>✅ TRUE</td><td>От prathama N. pl. m. — prathamāḥ или prathame; dvitīya и tṛtīya в D. Abl. L. sing. могут следовать местоименному или именному склонению.</td></tr><tr><td><b>HB-251</b></td><td>✅ TRUE</td><td>Количественные на i, t, a в синтаксисе играют роль существительных: либо от них зависит генитив, либо они стоят приложением.</td></tr><tr><td><b>HB-46</b></td><td>✅ TRUE</td><td>Женский род всех порядковых, кроме первых трёх, образуется при помощи ī.</td></tr></tbody></table></div>
-<p class="note">Полный регистр книги (406 клеймов, с корпусными числами): <a href="claims.html">claims.html</a>. Опечатки печатного издания в уроке 31: <b>0</b> (все 17 errata — в других уроках): <a href="errata.html">errata.html</a>.</p>
+<h2>Что ученик должен уметь после урока</h2>
+<p>Считать до 19 и десятками, строить сотни/тысячи/лакхи как существительные (ср. р. на <i>-a</i>, ж. на <i>-i/-tī</i>),
+склонять eka/pañcan-семейство и aṣṭan-двойчатку, ставить порядковые (ж. р. на <i>ī</i>, локатив «в N-м году»),
+читать счётные фразы типа «3 лакха коров даны царём» и знать, где числительное ведёт себя как прилагательное,
+а где — как существительное с генитивом.</p>
 
-<h2>2. Связи урока с источниками (typed edges, 32 строки)</h2>
-<div class="tablewrap"><table>
-<thead><tr><th>anchor_type</th><th>anchor_id</th><th>anchor_key_slp1</th><th>target_locus</th><th>link_type</th><th>source_dataset</th><th>match_method</th><th>confidence</th><th>evidence_count</th><th>date</th></tr></thead>
-<tbody><tr><td>buhler-topic</td><td>buhler-topic:XXXI.cardinal-numerals</td><td></td><td>whitney-sec:475-476</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.97</td><td></td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.cardinal-numerals</td><td></td><td>zalizniak-1978-sec:108</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td></td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.cardinal-numerals</td><td></td><td>kochergina-lesson:XXXI</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td>3</td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.cardinal-numerals</td><td></td><td>knauer-fraza:Nr.8</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td>2</td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-declension</td><td></td><td>whitney-sec:482-484</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.97</td><td>3</td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-declension</td><td></td><td>zalizniak-1978-sec:108</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td></td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-declension</td><td></td><td>kochergina-lesson:XXXI</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td>4</td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-syntax</td><td></td><td>whitney-sec:486</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.97</td><td>1</td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-syntax</td><td></td><td>zalizniak-1978-sec:108</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td></td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-syntax</td><td></td><td>knauer-fraza:Nr.8</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.85</td><td>1</td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.ordinal-numerals</td><td></td><td>whitney-sec:487</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.97</td><td>1</td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.ordinal-numerals</td><td></td><td>zalizniak-1978-sec:184</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td></td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.ordinal-numerals</td><td></td><td>kochergina-lesson:XXXI</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td>1</td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-adverbs</td><td></td><td>whitney-sec:489</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.95</td><td></td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-adverbs</td><td></td><td>zalizniak-1978-sec:190</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td></td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.lesson-roots</td><td></td><td>dhatu:glava7-ukazatel-zaliznyaka</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.8</td><td></td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.lesson-roots</td><td></td><td>talmud:morphoclass-crosswalk-1975-2014-2026</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.8</td><td></td><td>07-10-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.lesson-roots</td><td></td><td>frish:pc-111</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>frish-vocab</td><td>0.85</td><td>1</td><td>15-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.cardinal-numerals</td><td></td><td>whitney-sec:477-481</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.95</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.cardinal-numerals</td><td></td><td>zalizniak-2004:chislitelnye</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-declension</td><td></td><td>whitney-sec:485</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.95</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-declension</td><td></td><td>whitney-sec:524</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.9</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-declension</td><td></td><td>zalizniak-1978-sec:106</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.85</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-declension</td><td></td><td>zalizniak-2004:chislitelnye</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.85</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-declension</td><td></td><td>kochergina-lesson:XXVI</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.8</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-declension</td><td></td><td>sangram-article:pronouns</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.85</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.ordinal-numerals</td><td></td><td>whitney-sec:526</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.95</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.ordinal-numerals</td><td></td><td>apte:19</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.8</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-syntax</td><td></td><td>apte:18</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.85</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-syntax</td><td></td><td>apte:104</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.85</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-adverbs</td><td></td><td>whitney-sec:1104</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.95</td><td></td><td>13-12-2026</td></tr><tr><td>buhler-topic</td><td>buhler-topic:XXXI.numeral-adverbs</td><td></td><td>apte:114</td><td>thematic</td><td>SanskritGrammar/LessonConcordance/typed_link_buhler_lessons.tsv</td><td>curated</td><td>0.85</td><td></td><td>13-12-2026</td></tr></tbody></table></div>
+<h2>1. Наводящие вопросы (задавать до дерева — они его собирают)</h2>
 
-<h2>3. Приёмка источников (H8816)</h2>
-<p class="note">Статус: структурный lint PASS; полная приёмка HOLD — остались unresolved-вопросы, они же лежат карточками на <a href="https://gasyoun.github.io/vote/sheets/sanskritgrammar-buhler2027-xxxi-proposals_34_review.html">листе голосования ZQI (34 карты)</a>.</p>
-<details><summary>Полный текст приёмки acceptance-XXXI.md</summary>
+<h3>Лестница наводящих вопросов — до дерева, по темам урока</h3>
+<div class="q"><b class="qi">В1.</b> Как сказать «одиннадцать»? Из каких двух частей оно состоит?
+<span class="a">eka + daśa → ekādaśa (сандхи a+e → e). Так же 12–18: dvādaśa…aṣṭādaśa; 19 — «без одного двадцати»: ekonaviṃśati.</span></div>
+<div class="q"><b class="qi">В2.</b> В Кнауэре №8 стоит aṣṭādaśa śatāni. Почему aṣṭādaśa, а не *aṣṭau daśa?
+<span class="a">В сложном числительном используется основа aṣṭa- (семейство HB-248: aṣṭau/aṣṭābhiḥ — самостоятельная форма; внутри композиции — aṣṭa- + daśa).</span></div>
+<div class="q"><b class="qi">В3.</b> varṣāṇi — какого рода и числа? И почему сказуемое — gatāni, а не *gataḥ?
+<span class="a">Средний род, мн. ч. (varṣa «год» — как śata/sahasra/phala, HB-249); pp. gam согласуется: gatāni. Вся нумеральная фраза держится на этом n. pl.</span></div>
+<div class="q"><b class="qi">В4.</b> aṣṭādaśa śatāni catvāri ca — к какому слову это относится и чем является?
+<span class="a">К varṣāṇi: счёт в приложении-уточнении («годы — 18 сотен и 4»). Союз ca замыкает перечисление.</span></div>
+<div class="q"><b class="qi">В5.</b> śakānāṃ rājño — два генитива подряд. Чей «царь»? Чьи «годы»?
+<span class="a">Цепь: rājño (царя) зависит от varṣāṇi, śakānāṃ (Шаков) — от rājño: «годы царя Шаков». Двухступенчатый генитив — работа правила HB-251 (числительное/существительное + генитив).</span></div>
+<div class="q"><b class="qi">В6.</b> trīṇi lakṣāṇi gavāṃ — какой падеж у gavāṃ и от чего он зависит?
+<span class="a">G. pl. от go при lakṣāṇi (числительное-существительное тянет генитив: «3 лакха коров»). Сравни с прилагательным вариантом — HB-251 даёт обе конструкции, R5 приёмки зафиксировала границу «выше 20 — как существительное».</span></div>
+<div class="q"><b class="qi">В7.</b> ṛṣabhadattena — какой падеж и почему при причастии dattāni?
+<span class="a">I. sg. — инструментalis auctoris: агент при пассивном причастии («даны Ришабхадаттой»). Адресат — D. pl. brāhmaṇebhyo (dā управляет дативом).</span></div>
+<div class="q"><b class="qi">В8.</b> aṣṭame varṣe … ekādaśe … dvādaśe — какой падеж у порядковых и что значит конструкция?
+<span class="a">L. sg. порядкового + varṣe: «в 8-м году» — порядковое согласуется с «годом»; upanayet — optative «пусть посвящает».</span></div>
+<div class="q"><b class="qi">В9.</b> Ж. р. порядковых: vīṃśatī? tṛtīyī?
+<span class="a">HB-46: все порядковые, кроме первых трёх (prathama, dvitīya, tṛtīya), образуют ж. р. на ī: catuṣṭī, aṣṭādaśī — первые три имеют свои ж. формы.</span></div>
+
+
+<h2>2. Дерево №1 — дар Ришабхадатты (три лакха коров)</h2>
+<p><span class="sa">त्रीणि लक्षाणि गवां षोडश ग्रामाश्च र्षभदत्तेन ब्राह्मणेभ्यो दत्तानि</span><br>
+<span class="meta">trīṇi lakṣāṇi gavāṃ ṣoḍaśa grāmāḥ ca ṛṣabhadattena brāhmaṇebhyo dattāni · «Три лакха коров и шестнадцать деревень даны брахманам Ришабхадаттой» · Knauer №8.5 (деванагари)</span></p>
+<div class="tree"><svg viewBox="0 0 1200 240" width="100%" height="240" role="img" aria-label="синтаксическое дерево предложения о лакхах коров"><line x1="500.0" y1="52" x2="105" y2="130"/><line x1="500.0" y1="52" x2="245" y2="130"/><line x1="500.0" y1="52" x2="555" y2="130"/><line x1="500.0" y1="52" x2="815" y2="130"/><line x1="500.0" y1="52" x2="1010" y2="130"/><rect x="430" y="10" width="140" height="30" rx="6"/><text class="w" x="438" y="28">दत्तानि</text><text class="tr" x="438" y="44">dattāni — «даны» (pp. pl. n. от dā)</text><rect x="30" y="130" width="150" height="30" rx="6"/><text class="w" x="38" y="148">त्रीणि लक्षाणि</text><text class="tr" x="38" y="164">trīṇi lakṣāṇi — «3 лакха»</text><text class="q" x="38" y="180">↓ что дано? сколько?</text><text class="tr" x="38" y="194" fill="#a34d00">N. pl. n. — HB-249, HB-247</text><rect x="200" y="130" width="90" height="30" rx="6"/><text class="w" x="208" y="148">गवां</text><text class="tr" x="208" y="164">gavāṃ — «коров»</text><text class="q" x="208" y="180">↓ чего? при числителе-сущ.</text><text class="tr" x="208" y="194" fill="#a34d00">G. pl. — HB-251</text><rect x="470" y="130" width="170" height="30" rx="6"/><text class="w" x="478" y="148">षोडश ग्रामाः च</text><text class="tr" x="478" y="164">ṣoḍaśa grāmāḥ ca — «и 16 деревень»</text><text class="q" x="478" y="180">↓ что ещё дано?</text><text class="tr" x="478" y="194" fill="#a34d00">N. pl. — числ. + сущ.</text><rect x="745" y="130" width="140" height="30" rx="6"/><text class="w" x="753" y="148">ऋषभदत्तेन</text><text class="tr" x="753" y="164">ṛṣabhadattena — «Ришабхадаттой»</text><text class="q" x="753" y="180">↓ кем дано?</text><text class="tr" x="753" y="194" fill="#a34d00">I. sg. — агент при pp.</text><rect x="955" y="130" width="110" height="30" rx="6"/><text class="w" x="963" y="148">ब्राह्मणेभ्यो</text><text class="tr" x="963" y="164">brāhmaṇebhyo — «брахманам»</text><text class="q" x="963" y="180">↓ кому дано?</text><text class="tr" x="963" y="194" fill="#a34d00">D. pl. — адресат при dā</text></svg></div>
+<p class="note">Корень — причастие dattāni; от него расходятся три вопроса: <i>что дано</i> (два координированных подлежащих),
+<i>кем</i> (агент в I.) и <i>кому</i> (адресат в D.). Клейма подписаны прямо на рёбрах.</p>
+
+<h2>3. Дерево №2 — сколько лет минуло эры Шаков</h2>
+<p><span class="sa">अधुना त्वष्टादश शतानि चत्वारि च शकानां राज्ञो वर्षाणि गतानि</span><br>
+<span class="meta">adhunā tv aṣṭādaśa śatāni catvāri ca śakānāṃ rājño varṣāṇi gatāni · «А теперь — 18 сотен и 4 года шаков царя минуло» · Knauer №8.4 (деванагари)</span></p>
+<div class="tree"><svg viewBox="0 0 1200 260" width="100%" height="260" role="img" aria-label="синтаксическое дерево предложения о годах шаков"><line x1="545.0" y1="52" x2="90" y2="130"/><line x1="545.0" y1="52" x2="330" y2="130"/><line x1="545.0" y1="52" x2="700" y2="130"/><line x1="545.0" y1="52" x2="920" y2="130"/><line x1="545.0" y1="52" x2="1080" y2="130"/><rect x="480" y="10" width="130" height="30" rx="6"/><text class="w" x="488" y="28">गतानि</text><text class="tr" x="488" y="44">gatāni — «прошли» (pp. pl. n. от gam)</text><rect x="30" y="130" width="120" height="30" rx="6"/><text class="w" x="38" y="148">वर्षाणि</text><text class="tr" x="38" y="164">varṣāṇi — «годы»</text><text class="q" x="38" y="180">↓ что прошло?</text><text class="tr" x="38" y="194" fill="#a34d00">N. pl. n. — согласование в n.</text><rect x="215" y="130" width="230" height="30" rx="6"/><text class="w" x="223" y="148">अष्टादश शतानि चत्वारि च</text><text class="tr" x="223" y="164">aṣṭādaśa śatāni catvāri ca — «18 сотен и 4»</text><text class="q" x="223" y="180">↓ сколько лет? счёт при «годах»</text><text class="tr" x="223" y="194" fill="#a34d00">HB-248, HB-249</text><rect x="610" y="130" width="180" height="30" rx="6"/><text class="w" x="618" y="148">शकानां राज्ञो</text><text class="tr" x="618" y="164">śakānāṃ rājño — «шаков царя»</text><text class="q" x="618" y="180">↓ чьи годы? цепь генитивов</text><text class="tr" x="618" y="194" fill="#a34d00">G. pl. — HB-251</text><rect x="880" y="130" width="80" height="30" rx="6"/><text class="w" x="888" y="148">अधुना</text><text class="tr" x="888" y="164">adhunā — «теперь»</text><text class="q" x="888" y="180">↓ когда?</text><text class="tr" x="888" y="194" fill="#a34d00">наречие времени</text><rect x="1015" y="130" width="70" height="30" rx="6"/><text class="w" x="1023" y="148">तु</text><text class="tr" x="1023" y="164">tv (= tu) — «а»</text><text class="tr" x="1023" y="180" fill="#a34d00">частица</text></svg></div>
+<p class="note">Тот же каркас, что и №1: pp. в N. pl. n. + счёт-приложение; новая работа — <b>цепь из двух генитивов</b>
+(varṣāṇi ← rājño ← śakānāṃ) и наречие времени adhunā вне каркаса. Частица tv (= tu) держит противопоставление с предыдущей фразой.</p>
+
+<h2>4. Третья фраза для доски (без дерева — на самостоятельный разбор)</h2>
+<p><span class="sa">अष्टमे वर्षे ब्राह्मणमुपनयेदेकादशे क्षत्रियं द्वादशे वैश्यम्</span><br>
+<span class="meta">aṣṭame varṣe brāhmaṇam upanayed ekādaśe kṣatriyaṃ dvādaśe vaiśyam — «В 8-м году пусть посвящает брахмана, в 11-м — кшатрия, в 12-м — вайшью».</span></p>
+<p>Наводящие: В8 (локатив порядкового) и вопрос «почему upanayed, а не upanayati?» — optative предписания
+(«пусть посвящает» — правило смрити), opt. от nī + upa.</p>
+
+
+<h3>Разбор по падежным вопросам — Knauer №8.5 (как на занятии)</h3>
+<p><span class="sa">त्रीणि लक्षाणि गवां षोडश ग्रामाश्च र्षभदत्तेन ब्राह्मणेभ्यो दत्तानि</span><br>
+<span class="meta">trīṇi lakṣāṇi gavāṃ ṣoḍaśa grāmāḥ ca ṛṣabhadattena brāhmaṇebhyo dattāni — «Три лакха коров и шестнадцать деревень даны брахманам Ришабхадаттой».</span></p>
+<ol>
+<li><b>Сказуемое?</b> — dattāni «даны», pp. pl. n. от dā. Ищем подлежащее того же рода и числа.</li>
+<li><b>Что дано?</b> — lakṣāṇi (N. pl. n. «лакхи», как phala — HB-249); при нём счёт trīṇi (N. pl. n. от tri — HB-247).</li>
+<li><b>Лакхи чего?</b> — gavāṃ, G. pl. от go «корова» (генитив при числительном-существительном — HB-251).</li>
+<li><b>Ещё что дано?</b> — ṣoḍaśa grāmāḥ ca: «и 16 деревень», числительное-прилагательное + существительное (координация союзом ca).</li>
+<li><b>Кем дано?</b> — ṛṣabhadattena, I. sg. (агент пассива).</li>
+<li><b>Кому?</b> — brāhmaṇebhyo, D. pl. (dā → датив адресата).</li>
+</ol>
+
+
+<h2>5. Клейма, которые эта разработка тренирует</h2>
+<table><thead><tr><th>ID</th><th>Вердикт</th><th>Суть</th></tr></thead><tbody>
+<tr><td><b>HB-246</b></td><td>✅ TRUE</td><td>eka (f. ā) «некоторые» в ед. и мн. ч. склоняется подобно sarva.</td></tr><tr><td><b>HB-247</b></td><td>✅ TRUE</td><td>Числительные на -n (pañcan, saptan, navan, daśan-композиты): pañca / pañcabhiḥ / pañcabhyaḥ / pañcānām / pañcasu.</td></tr><tr><td><b>HB-248</b></td><td>✅ TRUE</td><td>aṣṭan: либо как pañcan, либо aṣṭau / aṣṭābhiḥ / aṣṭābhyaḥ / aṣṭānām / aṣṭāsu.</td></tr><tr><td><b>HB-249</b></td><td>✅ TRUE</td><td>Числительные на i и t — сущ. ж. р.; śata, sahasra, lakṣa (на a) — как phala (ср. род).</td></tr><tr><td><b>HB-250</b></td><td>✅ TRUE</td><td>prathama: N. pl. m. prathamāḥ или prathame; dvitīya/tṛtīya в D. Abl. L. — местоименное или именное.</td></tr><tr><td><b>HB-251</b></td><td>✅ TRUE</td><td>Числительные на i, t, a в синтаксисе — существительные: генитив при них или приложение.</td></tr><tr><td><b>HB-46</b></td><td>✅ TRUE</td><td>Ж. р. порядковых (кроме трёх первых) — на ī.</td></tr>
+</tbody></table>
+<p class="note">Полные регистры: <a href="claims.html">клейма книги (406, фильтр вердиктов)</a> ·
+<a href="errata.html">errata (в уроке 31 опечаток 0)</a> · ученическая версия урока:
+<a href="https://samskrte.ru/c/grammatika-po-biulleru-gr27/u/2200">samskrte.ru …/u/2200</a> ·
+учительский контур: <a href="v2/">/buhler/v2</a>.</p>
+
+
+<details><summary>Приложение: регистры (для редактора — машиночитаемые источники отдельно)</summary>
+<h3>Клейма урока 31 — все TRUE</h3>
+<table><thead><tr><th>ID</th><th>Вердикт</th><th>Суть</th></tr></thead><tbody><tr><td><b>HB-246</b></td><td>✅ TRUE</td><td>eka (f. ā) «некоторые» в ед. и мн. ч. склоняется подобно sarva.</td></tr><tr><td><b>HB-247</b></td><td>✅ TRUE</td><td>Числительные на -n (pañcan, saptan, navan, daśan-композиты): pañca / pañcabhiḥ / pañcabhyaḥ / pañcānām / pañcasu.</td></tr><tr><td><b>HB-248</b></td><td>✅ TRUE</td><td>aṣṭan: либо как pañcan, либо aṣṭau / aṣṭābhiḥ / aṣṭābhyaḥ / aṣṭānām / aṣṭāsu.</td></tr><tr><td><b>HB-249</b></td><td>✅ TRUE</td><td>Числительные на i и t — сущ. ж. р.; śata, sahasra, lakṣa (на a) — как phala (ср. род).</td></tr><tr><td><b>HB-250</b></td><td>✅ TRUE</td><td>prathama: N. pl. m. prathamāḥ или prathame; dvitīya/tṛtīya в D. Abl. L. — местоименное или именное.</td></tr><tr><td><b>HB-251</b></td><td>✅ TRUE</td><td>Числительные на i, t, a в синтаксисе — существительные: генитив при них или приложение.</td></tr><tr><td><b>HB-46</b></td><td>✅ TRUE</td><td>Ж. р. порядковых (кроме трёх первых) — на ī.</td></tr></tbody></table>
+<p><a href="claims.html">Полный регистр книги (406, фильтр вердиктов)</a> · <a href="errata.html">errata (17; в уроке 31 — 0)</a></p>
 <h1 id="h8816--xxxi-acceptance--hold">H8816 · XXXI acceptance —
 HOLD</h1>
 <p>Local verification, 2026-12-13. Source and stream grammar: <a
@@ -150,5 +219,4 @@ source scan and independent corpus-wide search were not performed.</p>
 
 </details>
 
-<p class="meta">Учительский контур: <a href="v2/">/buhler/v2</a> · ученическая демонстрация: <a href="index.html">/buhler</a></p>
 </body></html>
