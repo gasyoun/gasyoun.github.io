@@ -1,77 +1,74 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>Бюлер — урок 31 (XXXI): всё для учителя, собранное</title><style>
+<title>Бюлер — урок 31 (XXXI): всё для учителя (люди / агенты)</title><style>
   body { font-family: Georgia, serif; max-width: 1000px; margin: 1.5rem auto; padding: 0 1.2rem 4rem; color: #1a1a1a; background: #faf7f2; line-height: 1.5; }
   h1 { font-size: 1.6rem; border-bottom: 3px solid #d4620a; padding-bottom: .4rem; }
   h2 { color: #8a3d00; }
+  h3 { color: #a34d00; }
   .meta { color: #666; font-size: .95rem; }
   .fact { background: #fff; border: 1px solid #e4d9c8; border-radius: 8px; padding: .8rem 1.1rem; margin: 1rem 0; }
   ul { list-style: none; padding-left: 0; }
   li { padding: .18rem 0; border-bottom: 1px dotted #e8decf; }
   li a { color: #a34d00; }
   code { background: #efe7d8; padding: 0 .25rem; border-radius: 3px; font-size: .9em; }
+  .agentlist { font-size: .88rem; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .85rem; font-family: -apple-system, Segoe UI, Roboto, sans-serif; }
+  th { background: #efe7d8; text-align: left; }
+  th, td { border: 1px solid #e0d5c2; padding: .3rem .5rem; vertical-align: top; }
+  .rule { background: #fdf3e7; border: 1px solid #ecd2ac; border-radius: 8px; padding: .7rem 1rem; }
 </style></head><body>
 <h1>Урок 31 (XXXI «Имена числительные») — всё для учителя</h1>
-<p class="meta">Единая коллекция по состоянию на 22-12-2026 · прод samskrte.ru + SanskritGrammar + хабы · каждый пункт ссылкой</p>
-<div class="fact"><b>Легенда:</b> ✅ готово и работает · 🟡 ждёт человека (твоего голоса/файла/решения) · 🔵 информационное.
-Если что-то из «✅» не открывается — это админ-поверхности: нужен вход супер-админа на samskrte.ru (ученические — по прямой ссылке).</div>
-<h2>1. Урок в кабинете (прод, живой)</h2><ul>
-<li>✅ <a href="https://samskrte.ru/c/grammatika-po-biulleru-gr27/u/2200">Страница урока 31 «Имена числительные» (маршрут 10 шагов, 5 тем, 7 клеймов TRUE, заметки)</a></li>
-<li>✅ <a href="https://samskrte.ru/c/grammatika-po-biulleru-gr27">Дом курса «Грамматика по Бюллеру гр.27» (49 уроков, блоки 6–7 = уроки 30–31)</a></li>
-<li>✅ <a href="https://samskrte.ru/c/grammatika-po-biulleru-gr27/u/2199">Урок 30 (парный пример: 15 клеймов, HB-244 OVERSTATED)</a></li>
-<li>✅ <a href="https://gasyoun.github.io/buhler/v2/">Кто видит урок сейчас: 5838 (Шикша до 17.01); с 23-12 промо — 6 из 8 (5840/6180 без блоков 6/7 останутся за платёжным гейтом)</a> — <span style="color:#666">промо-окно 23.12 00:00 → 30.12 00:00 МСК</span></li>
-<h2>2. Учительские поверхности (админ, супер-админ)</h2><ul>
-<li>✅ <a href="https://samskrte.ru/admin/buhler-cohort-release">«Граница выдачи материалов Бюлера» — включена: завершён 30, версия 2</a></li>
-<li>✅ <a href="https://samskrte.ru/admin/buhler-xxxi-conditions-staging">«Бюлер XXXI и XXXII: закрытая подготовка файлов» — STAGE-загрузка открыта</a></li>
-<li>✅ <a href="https://samskrte.ru/admin/users">Impersonation — глазами ученика (глаз в списке, ссылка 5 мин)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Console/Commands/ProbeBuhlerLessonRender.php">buhler:probe-lesson {user_id} — рендер урока без записи в базу (код команды)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Console/Commands/AuditBuhlerManagedMaterialInventory.php">Инвентарь материалов Бюлера (read-only диагностика)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Services/Membership/BuhlerConditionsPreparation.php">Контракт выдачи: пины PDF-31 (56 919 Б, sha256 b40f5cef…)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Services/Membership/BuhlerPrivateStorage.php">Приватное хранилище (правила 0700-диска)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Systema-Sanscriticum/pull/5604">PR #5604 — Livewire temp → local (открыл STAGE-загрузку; смержен и задеплоен 22-12)</a></li>
-<h2>3. Разработки и методика (урок 31)</h2><ul>
-<li>✅ <a href="https://gasyoun.github.io/buhler/lesson31.html">Учительская разработка: наводящие вопросы (9), два SVG-дерева (Knauer №8.4–8.5), разбор по падежным вопросам</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Support/BuhlerPages/LessonXxxi.php">Источник ученической страницы: LessonXxxi.php (темы, вердикты, gaps)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/METODICHKA_BUHLER_COMPANION_2026.md">Методичка-компаньон Бюлера (сводный аппарат)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/KnauerFrazy_1908/Frazy-Knauer-03.05.2023.mdx">Живые предложения: Knauer фразы №8 (годы Шаков, лакхи коров, порядковые в локативе)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Console/Commands/ImportBuhlerParadigmsSrsDeck.php">SRS-парадигмы (импорт ячеек грамматических таблиц, 78 строк)</a></li>
-<li>🟡 <a href="https://gasyoun.github.io/vote/sheets/systema_lyw_zan1_flagon_9groups.html">Learn Your Way-блок страницы урока — флаг per-group, ждёт твоего голоса на hub-листе</a></li>
-<h2>4. Клейма и errata (человекочитаемое + мастера)</h2><ul>
-<li>✅ <a href="https://gasyoun.github.io/buhler/lesson31.html">Клейма урока 31 (7×TRUE) + приёмка + связи — одной страницей</a></li>
-<li>✅ <a href="https://gasyoun.github.io/buhler/claims.html">Полный регистр книги (406 клеймов, фильтр вердиктов)</a></li>
-<li>✅ <a href="https://gasyoun.github.io/buhler/errata.html">Errata печатного издания (17; в уроке 31 — 0, фильтр уверенности)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/CLAIMS_VERIFIED.md">Мастер-рендер: CLAIMS_VERIFIED.md (406, факт × педагогика)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/claims.yml">Мастер данных: claims.yml (редактируется только он)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/errata.yml">Errata-мастер + print sheet</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/verify_claims_dcs.py">Проверка чисел: verify_claims_dcs.py (DCS-репродукция)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/CLAIMS_OVERLAY.mdx">Оверлей для читального сайта</a></li>
-<h2>5. Конкорданс и связи (typed edges урока 31)</h2><ul>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/LessonConcordance/typed_link_buhler_lessons.tsv">typed_link_buhler_lessons.tsv — 32 строки buhler-topic:XXXI.* (было 1344 → стало 1358)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/GrammarRelations/relations.yml">Граф правил relations.yml (12 узлов / 25 рёбер)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/resources/data/grammar_concordance.json">Конкорданс в кабинете ученика (клубные уроки 6–48, XXXI-числительные внутри)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Systema-Sanscriticum/pull/4875">Регенерация конкорданса в Systema (PR #4875, H9062)</a></li>
-<h2>6. Приёмка источников и листы голосования</h2><ul>
-<li>🟡 <a href="https://gasyoun.github.io/vote/sheets/sanskritgrammar-buhler2027-xxxi-proposals_34_review.html">Лист ZQI: 34 предложения-кандидата — ждут твоих вердиктов</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/acceptance-proposals-XXXI-unreviewed.json">Данные листа: acceptance-proposals-XXXI-unreviewed.json</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/acceptance-XXXI.md">Приёмка приёмки: acceptance-XXXI.md (HOLD, lint PASS)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/scripts/h8816_acceptance.py">Тул леджера: h8816_acceptance.py (preflight/generate/check/lint/batch)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/acceptance-reviews.json">Отзывы-рецепты: acceptance-reviews.json + ru_decisions.json</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/THREE-LESSON-ACCEPTANCE.md">Трёхурочный контекст приёмки: THREE-LESSON-ACCEPTANCE.md</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/Buhler-2027-roadmap.md">Роадмап партии: Buhler-2027-roadmap.md (+ CONTEXT.md, execution-spec.md)</a></li>
-<h2>7. Верификация и закрытия (урок 31 в леджере)</h2><ul>
-<li>✅ <a href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H9101-GLM_SanskritGrammar_files2-typed-edges-xxxi-landing_16.12.26.md">H9101 — хендофф закрыт 22-12 (кросс-семейный верификатор MIMO, verdict pass)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Uprava/blob/main/reports/VERIFIER_RECEIPTS_H9101_22-12-2026.md">Receipts: свежий чекаут, TSV 1358/32, три чека зелёные, MIMO-токены привязаны к sha</a></li>
-<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/pull/1297">PR #1297 — лендинг серии (squash db6425c4, зелёный CI)</a></li>
-<h2>8. Демонстрации и публикация</h2><ul>
-<li>✅ <a href="https://gasyoun.github.io/buhler/">Ученическая демо-страница (на примере урока 31): /buhler</a></li>
-<li>✅ <a href="https://gasyoun.github.io/buhler/v2/">Учительский контур (граница, staging, контроль): /buhler/v2</a></li>
-<li>✅ <a href="https://github.com/gasyoun/buhler-sanskrit-book">Цифровое издание книги (сайт): buhler-sanskrit-book</a></li>
-<li>✅ <a href="http://samskrtam.ru/buhler-leitfaden/">Ответы к учебнику (сайт): samskrtam.ru/buhler-leitfaden</a></li>
-<h2>9. Хвосты (что ещё ждёт)</h2><ul>
-<li>🟡 <a href="https://gasyoun.github.io/vote/sheets/sanskritgrammar-buhler2027-xxxi-proposals_34_review.html">Твой вердикт по 34 кандидатам (лист ZQI выше) → lint --ledger</a></li>
-<li>🟡 <a href="https://samskrte.ru/admin/buhler-xxxi-conditions-staging">PDF условий к уроку 31 — загрузить на странице подготовки → «Подготовить к выпуску» (пины в контракте)</a></li>
-<li>✅ <a href="https://github.com/gasyoun/Uprava/blob/main/GTD_NEXT_ACTIONS.md">30-12: авто-контроль закрытия промо (@DO в GTD)</a></li>
-<li>🟡 <a href="https://gasyoun.github.io/buhler/v2/">Решение по 5840/6180: блоки 6/7 не куплены — продать или подарить (страницы 30/31 им останутся закрыты)</a></li>
+<p class="meta">Единая коллекция, 22-12-2026. Две зоны: <b>для людей</b> — только читаемое;
+<b>для агентов</b> — машинные мастера отдельным списком (человеку они не нужны; где нужен человек — указан его HTML-рендер).</p>
 
-<p class="meta">Смежные страницы: <a href="lesson31.html">разработка урока (вопросы+деревья)</a> · <a href="v2/">учительский контур (скрины)</a> · <a href="index.html">ученическая демонстрация</a> · <a href="claims.html">регистр клеймов</a> · <a href="errata.html">errata</a></p>
+<h2>Зона 1 — для людей</h2>
+<h2>1. Урок в кабинете (прод)</h2><ul><li>✅ <a href="https://samskrte.ru/c/grammatika-po-biulleru-gr27/u/2200">Страница урока 31 «Имена числительные» (маршрут 10 шагов, 5 тем, 7 клеймов TRUE)</a></li>
+<li>✅ <a href="https://samskrte.ru/c/grammatika-po-biulleru-gr27">Дом курса «Грамматика по Бюллеру гр.27»</a></li>
+<li>✅ <a href="https://samskrte.ru/c/grammatika-po-biulleru-gr27/u/2199">Урок 30 — парный пример (15 клеймов, HB-244 OVERSTATED)</a></li>
+<li>✅ <a href="https://gasyoun.github.io/buhler/v2/">Кто видит урок: 5838 (Шикша до 17.01); с 23-12 промо — 6 из 8; 5840/6180 без блоков 6/7 — останутся за платёжным гейтом</a> — <span style="color:#666">окно промо 23.12 00:00 → 30.12 00:00 МСК</span></li>
+<h2>2. Учительские поверхности (вход супер-админа)</h2><ul><li>✅ <a href="https://samskrte.ru/admin/buhler-cohort-release">«Граница выдачи материалов» — включена: завершён 30, версия 2</a></li>
+<li>✅ <a href="https://samskrte.ru/admin/buhler-xxxi-conditions-staging">«Закрытая подготовка файлов XXXI/XXXII» — STAGE-загрузка открыта, PDF-31 пин: 56 919 Б / sha256 b40f5cef…</a></li>
+<li>✅ <a href="https://samskrte.ru/admin/users">Impersonation — кабинет глазами ученика (глаз → ссылка 5 мин)</a></li>
+<li>✅ <a href="">Команда-проба: php artisan buhler:probe-lesson {user_id} — рендер без записи в базу (запуск на сервере)</a></li>
+<li>✅ <a href="">Инвентарь материалов — read-only диагностика (artisan на сервере)</a></li>
+<h2>3. Разработки и методика</h2><ul><li>✅ <a href="https://gasyoun.github.io/buhler/lesson31.html">Учительская разработка урока 31: 9 наводящих вопросов, два SVG-дерева (Knauer №8.4–8.5), разбор по падежным вопросам</a></li>
+<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/METODICHKA_BUHLER_COMPANION_2026.md">Методичка-компаньон Бюлера</a></li>
+<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/KnauerFrazy_1908/Frazy-Knauer-03.05.2023.mdx">Живые предложения: Knauer фразы №8 (годы Шаков, лакхи коров, порядковые в локативе)</a></li>
+<li>✅ <a href="">SRS-колода парадигм (в кабинете ученика; импорт уже сделан)</a></li>
+<li>🟡 <a href="https://gasyoun.github.io/vote/sheets/systema_lyw_zan1_flagon_9groups.html">Learn Your Way-блок страницы урока — ждёт твоего голоса на hub-листе</a></li>
+<h2>4. Клейма и errata (человекочитаемое)</h2><ul><li>✅ <a href="https://gasyoun.github.io/buhler/lesson31.html">Клейма урока 31 (7×TRUE) + приёмка + связи — одной страницей</a></li>
+<li>✅ <a href="https://gasyoun.github.io/buhler/claims.html">Регистр клеймов книги (406, фильтр вердиктов TRUE/OVERSTATED/FALSE)</a></li>
+<li>✅ <a href="https://gasyoun.github.io/buhler/errata.html">Errata печатного издания (17; в уроке 31 — 0, фильтр ●/◐/○)</a></li>
+<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/CLAIMS_VERIFIED.md">CLAIMS_VERIFIED.md — текстовый мастер-рендер на GitHub (факт × педагогика, числа)</a></li>
+<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/ERRATA_PRINT_SHEET.html">Print sheet errata (HTML-версия для распечатки)</a></li>
+<h2>5. Приёмка и голосование</h2><ul><li>🟡 <a href="https://gasyoun.github.io/vote/sheets/sanskritgrammar-buhler2027-xxxi-proposals_34_review.html">Лист ZQI: 34 предложения-кандидата — ждут твоих вердиктов</a></li>
+<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/acceptance-XXXI.md">Приёмка источников: acceptance-XXXI.md (HOLD, lint PASS)</a></li>
+<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/THREE-LESSON-ACCEPTANCE.md">Трёхурочный контекст: THREE-LESSON-ACCEPTANCE.md</a></li>
+<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/Buhler-2027-roadmap.md">Роадмап партии buhler-2027-first-batch</a></li>
+<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/METODICHKA_BUHLER_COMPANION_2026.md">Методичка-компаньон (сводный аппарат книги)</a></li>
+<h2>6. Верификация и закрытия</h2><ul><li>✅ <a href="https://github.com/gasyoun/Uprava/blob/main/handoffs/H9101-GLM_SanskritGrammar_files2-typed-edges-xxxi-landing_16.12.26.md">H9101 — хендофф закрыт 22-12 (верификатор MIMO, verdict pass)</a></li>
+<li>✅ <a href="https://github.com/gasyoun/Uprava/blob/main/reports/VERIFIER_RECEIPTS_H9101_22-12-2026.md">Receipts верификации (сводка человеком): TSV 1358/32, три чека, MIMO-токены</a></li>
+<li>✅ <a href="https://github.com/gasyoun/SanskritGrammar/pull/1297">PR #1297 — лендинг серии (squash db6425c4)</a></li>
+<h2>7. Демонстрации</h2><ul><li>✅ <a href="https://gasyoun.github.io/buhler/">Ученическая демо-страница (урок 31 как пример): /buhler</a></li>
+<li>✅ <a href="https://gasyoun.github.io/buhler/v2/">Учительский контур со скринами: /buhler/v2</a></li>
+<li>✅ <a href="https://github.com/gasyoun/buhler-sanskrit-book">Цифровое издание книги: buhler-sanskrit-book</a></li>
+<li>✅ <a href="http://samskrtam.ru/buhler-leitfaden/">Ответы к учебнику: samskrtam.ru/buhler-leitfaden</a></li>
+<h2>8. Хвосты</h2><ul><li>🟡 <a href="https://gasyoun.github.io/vote/sheets/sanskritgrammar-buhler2027-xxxi-proposals_34_review.html">Твой вердикт по 34 кандидатам (лист ZQI) → lint --ledger</a></li>
+<li>🟡 <a href="https://samskrte.ru/admin/buhler-xxxi-conditions-staging">PDF условий к уроку 31 → страница подготовки → «Подготовить к выпуску»</a></li>
+<li>✅ <a href="https://github.com/gasyoun/Uprava/blob/main/GTD_NEXT_ACTIONS.md">30-12: авто-контроль закрытия промо (@DO в GTD)</a></li>
+<li>🟡 <a href="https://gasyoun.github.io/buhler/v2/">5840/6180: блоки 6/7 не куплены — продать или подарить?</a></li>
+
+
+<h2>Зона 2 — только для агентов (машинные мастера)</h2>
+<div class="rule"><b>Правило зоны:</b> машинночитаемое здесь; если человеку нужен его смысл — он уже
+преобразован в HTML (рендер указан в последней колонке). Новые машинные артефакты добавляются в эту
+таблицу, а не в человеческие разделы.</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Файл/тул</th><th>Что это</th><th>Мастер</th><th>Человеку</th></tr></thead>
+<tbody><tr><td><code>claims.yml</code></td><td>мастер клеймов (406)</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/claims.yml">claims.yml</a></td><td><a href="https://gasyoun.github.io/buhler/claims.html">рендер</a></td></tr><tr><td><code>errata.yml</code></td><td>мастер errata (17)</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/errata.yml">errata.yml</a></td><td><a href="https://gasyoun.github.io/buhler/errata.html">рендер</a></td></tr><tr><td><code>claims_harvest.yml</code></td><td>бэклог сборщика (пуст)</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/claims_harvest.yml">claims_harvest.yml</a></td><td>—</td></tr><tr><td><code>claims_dcs_stats.json</code></td><td>статистика DCS-прогонов</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/claims_dcs_stats.json">claims_dcs_stats.json</a></td><td>—</td></tr><tr><td><code>claims.json</code></td><td>машинный рендер клеймов</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/claims.json">claims.json</a></td><td><a href="https://gasyoun.github.io/buhler/claims.html">рендер</a></td></tr><tr><td><code>verify_claims_dcs.py</code></td><td>репродукция чисел по DCS</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/verify_claims_dcs.py">verify_claims_dcs.py</a></td><td><a href="числа видны в claims.html">рендер</a></td></tr><tr><td><code>CLAIMS_OVERLAY.mdx</code></td><td>овerlay читального сайта</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/BuhlerLeitfaden_1923/CLAIMS_OVERLAY.mdx">CLAIMS_OVERLAY.mdx</a></td><td>—</td></tr><tr><td><code>typed_link_buhler_lessons.tsv</code></td><td>typed edges (1358 строк; XXXI = 32)</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/LessonConcordance/typed_link_buhler_lessons.tsv">typed_link_buhler_lessons.tsv</a></td><td><a href="таблица XXXI — в lesson31.html">рендер</a></td></tr><tr><td><code>relations.yml</code></td><td>граф правил (12/25)</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/GrammarRelations/relations.yml">relations.yml</a></td><td><a href="таблица XXXI — в lesson31.html">рендер</a></td></tr><tr><td><code>grammar_concordance.json</code></td><td>конкорданс для кабинета (Systema)</td><td><a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/resources/data/grammar_concordance.json">grammar_concordance.json</a></td><td><a href="человеческая поверхность — конкорданс в кабинете">рендер</a></td></tr><tr><td><code>acceptance-proposals-XXXI-unreviewed.json</code></td><td>данные листа ZQI (34)</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/acceptance-proposals-XXXI-unreviewed.json">acceptance-proposals-XXXI-unreviewed.json</a></td><td><a href="https://gasyoun.github.io/vote/sheets/sanskritgrammar-buhler2027-xxxi-proposals_34_review.html">рендер</a></td></tr><tr><td><code>acceptance-reviews.json</code></td><td>рецепты ревью леджера</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/acceptance-reviews.json">acceptance-reviews.json</a></td><td>—</td></tr><tr><td><code>ru_decisions.json</code></td><td>решения русской линии</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/reports/buhler-2027-first-batch/ru_decisions.json">ru_decisions.json</a></td><td>—</td></tr><tr><td><code>h8816_acceptance.py</code></td><td>тул леджера (preflight/generate/check/lint/batch)</td><td><a href="https://github.com/gasyoun/SanskritGrammar/blob/main/scripts/h8816_acceptance.py">h8816_acceptance.py</a></td><td><a href="человеческий итог — acceptance-XXXI.md">рендер</a></td></tr><tr><td><code>ProbeBuhlerLessonRender.php</code></td><td>команда-проба рендера</td><td><a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Console/Commands/ProbeBuhlerLessonRender.php">ProbeBuhlerLessonRender.php</a></td><td><a href="запуск artisan на сервере">рендер</a></td></tr><tr><td><code>AuditBuhlerManagedMaterialInventory.php</code></td><td>инвентарь материалов</td><td><a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Console/Commands/AuditBuhlerManagedMaterialInventory.php">AuditBuhlerManagedMaterialInventory.php</a></td><td>—</td></tr><tr><td><code>BuhlerConditionsPreparation.php</code></td><td>контракт PDF-31/32 (пины байт+sha256)</td><td><a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Services/Membership/BuhlerConditionsPreparation.php">BuhlerConditionsPreparation.php</a></td><td><a href="человеку — поля на странице подготовки">рендер</a></td></tr><tr><td><code>BuhlerPrivateStorage.php</code></td><td>правила приватного диска 0700</td><td><a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Services/Membership/BuhlerPrivateStorage.php">BuhlerPrivateStorage.php</a></td><td>—</td></tr><tr><td><code>BuhlerPupilSupplements config</code></td><td>runtime-флаг выдачи</td><td><a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/config/buhler_pupil_supplements.php">buhler_pupil_supplements.php</a></td><td>—</td></tr><tr><td><code>LessonXxxi.php</code></td><td>источник ученической страницы (темы/верdictы/gaps)</td><td><a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Support/BuhlerPages/LessonXxxi.php">LessonXxxi.php</a></td><td><a href="человеческая поверхность — страница урока 2200">рендер</a></td></tr><tr><td><code>ImportBuhlerParadigmsSrsDeck.php</code></td><td>импорт SRS-парадигм</td><td><a href="https://github.com/gasyoun/Systema-Sanscriticum/blob/main/app/Console/Commands/ImportBuhlerParadigmsSrsDeck.php">ImportBuhlerParadigmsSrsDeck.php</a></td><td><a href="человеческая поверхность — SRS-колода в кабинете">рендер</a></td></tr></tbody></table></div>
+
+<p class="meta">Смежные страницы: <a href="lesson31.html">разработка урока (вопросы+деревья)</a> ·
+<a href="v2/">учительский контур (скрины)</a> · <a href="index.html">ученическая демонстрация</a> ·
+<a href="claims.html">регистр клеймов</a> · <a href="errata.html">errata</a></p>
 </body></html>
