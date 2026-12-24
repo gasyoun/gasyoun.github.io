@@ -126,3 +126,16 @@ jobs:
           else
             gh issue create -R "$REPO" --title "paper-priv-violation: $(date -u +%F)" --body "$body"
           fi
+
+
+      # Keep this after the existing paper issue notification. Audience failures
+      # must fail the required check without opening a public disclosure issue.
+      - name: Check pinned public Buhler audience
+        run: |
+          python3 -B - <<'PY'
+          import runpy
+          tests = runpy.run_path("tests/test_repo_invariants.py")
+          tests["test_public_buhler_guard_controls"]()
+          tests["test_public_buhler_surface"]()
+          print("Public Buhler audience allowlist: OK")
+          PY
