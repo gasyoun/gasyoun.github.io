@@ -1,0 +1,64 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SpannerCG — код-граф для ИИ-агентов: зачем и как поставить</title><style>
+body{font-family:-apple-system,system-ui,sans-serif;max-width:920px;margin:2rem auto;padding:0 1rem;color:#1a1a2e;line-height:1.55}
+h1{font-size:1.5rem}h2{font-size:1.1rem;margin:1.8rem 0 .4rem}
+.meta{color:#667;font-size:.85rem}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.85rem}
+pre{background:#f6f7fb;border:1px solid #e3e3ee;border-radius:8px;padding:.7rem .9rem;overflow-x:auto}
+table{border-collapse:collapse;font-size:.87rem;margin:.5rem 0;width:100%}
+th,td{border:1px solid #e3e3ee;padding:.35rem .6rem;text-align:left}
+th{background:#f0f2fa}
+.note{background:#f6f7fb;border-left:4px solid #4a6cf7;border-radius:4px;padding:.5rem .8rem;font-size:.88rem;margin:.6rem 0}
+.warn{background:#fff8ec;border-left:4px solid #f0ad4e;border-radius:4px;padding:.5rem .8rem;font-size:.88rem;margin:.6rem 0}
+a{color:#2b54d4}
+</style></head><body>
+<h1>SpannerCG — код-граф для ИИ-агентов</h1>
+<p class="meta">24-12-2026 · заметка из практики: 10 репо подключены, цифры — живые замеры, не реклама · <a href="https://github.com/cloudspannerecosystem/spannercg">репо проекта (Google, Apache-2.0)</a></p>
+
+<h2>Что это</h2>
+<p>SpannerCG строит по репозиторию код-граф (символы, вызовы, зависимости) и отдаёт его вашему ИИ-агенту как инструмент. Вместо «grep → читать 5 файлов → идти по импортам» агент отвечает на вопрос <i>«как устроен X?»</i> <b>одним вызовом</b>: дословный исходник с номерами строк + цепочка вызовов (включая колбэки и динамический диспатч, которые grep не видит) + <b>blast radius</b> — кто сломается, если ты правишь эту функцию.</p>
+<p>Работает и для репо, которые вы даже не клонировали — по имени.</p>
+
+<h2>Экономия — наши замеры</h2>
+<table>
+<tr><th>Что</th><th>Без графа</th><th>С графом</th></tr>
+<tr><td>Вопрос «как устроен X»</td><td>6–12 вызовов инструментов, минуты, десятки тысяч токенов</td><td><b>1 вызов, секунды</b> (в 5–10 раз дешевле)</td></tr>
+<tr><td>Перед правкой: кто зависит</td><td>grep по именам, часто неполный</td><td>blast radius сразу: вызыватели + тесты</td></tr>
+<tr><td>Чужое репо без клона</td><td>клонировать, ждать индексацию</td><td>вопрос по имени репо</td></tr>
+</table>
+<p>Живой пример: вопрос по функции <code>gtd_mint_row</code> в репо на 2 800 файлов — <b>58 символов в 5 файлах и 7 вызывающих в 4 файлах одним вызовом</b>. При 3–5 вопросах по коду в день настройка окупается в первый день.</p>
+
+<h2>Установка</h2>
+<p>Требования: Node.js ≥ 22.16, Docker. Всё бесплатно и локально (Spanner Omni в контейнере — без GCP-аккаунта и оплаты).</p>
+<pre>npm i -g @google-cloud/spannercg
+docker run -d --name spannercg-omni --cpus=2 -v spannercg-omni:/spanner \
+  -p 127.0.0.1:15000:15000 \
+  us-docker.pkg.dev/spanner-omni/images/spanner-omni:2026.r4-lts.1 \
+  start-single-server --listen-addresses=0.0.0.0
+spannercg setup --backend omni --endpoint 127.0.0.1:15000
+spannercg install   # прописать MCP-сервер в ваши агенты (Claude Code, Codex, opencode…)</pre>
+
+<div class="warn"><b>Три грабли, на которые мы потратили час (чтобы вы не тратили):</b><br>
+1. На Windows НЕ используйте <code>--network host</code> из README — Docker Desktop не пробрасывает loopback; нужен флаг <code>--listen-addresses=0.0.0.0</code> как выше.<br>
+2. Эндпоинт — <code>127.0.0.1:15000</code>, не <code>localhost</code>: Node резолвит localhost в IPv6 и получает ECONNREFUSED.<br>
+3. Индексация из скриптов/агентов без терминала: бинд делайте переменной <code>SPANNERCG_REGISTRY_REPO_ID=gasyoun/ИмяРепо</code> — иначе index молча соберёт граф «только локально».</div>
+
+<p>На Mac/Linux штатный путь из README проще (там <code>--network host</code> работает): <code>docker run -d --network host …</code> → <code>spannercg setup --backend omni</code>.</p>
+
+<h2>Подключить репо (разово, 1–7 минут)</h2>
+<pre>cd ваш-репо
+spannercg census --yes                        # языки, тест-фикстуры в исключения
+SPANNERCG_REGISTRY_REPO_ID=gasyoun/ИмяРепо spannercg index --store-source
+spannercg sync                                # дальше — только изменения</pre>
+<p>Наши замеры полного цикла: репо на 180 файлов — 1.1 мин, на 748 — 5.1 мин, на 2 815 — 12 мин (из них 10 — публикация, одноразово).</p>
+
+<h2>Ограничения</h2>
+<ul>
+<li>Локальный Omni — граф на одной машине. Общий граф на команду = облачный Spanner (платно); для 1–3 человек локального достаточно.</li>
+<li>Без SCIP-артефактов разрешение ссылок best-effort; компилятор-точная точность появляется, если собирать scip-индексы в CI (<a href="https://github.com/cloudspannerecosystem/spannercg/blob/main/docs/examples/scip-build-recipes/README.md">рецепты</a>).</li>
+<li>Агент отвечает по графу только в подключённых репо; в остальных — обычные инструменты.</li>
+</ul>
+
+<div class="note">Порядок «сделал — проверь»: после установки задайте агенту вопрос про известную вам функцию и убедитесь, что он позвал <code>spannercg_explore</code> — один вызов должен закрыть вопрос.</div>
+
+<p class="meta">Страница не является официальной документацией Google; официальный README — <a href="https://github.com/cloudspannerecosystem/spannercg">в репо проекта</a>.</p>
+</body></html>
