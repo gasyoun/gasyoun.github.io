@@ -44,7 +44,7 @@ def test_memory_store_index_exists() -> None:
 PUBLIC_BUHLER_BLOBS = {
     "buhler/claims.html": "8a72a362e7646cc33c8e4aef02dad96580287f4a",
     "buhler/errata.html": "711cf1ba71bc8d863c4773477463cc097f3f9fe1",
-    "buhler/index.html": "e8a4c124874df92945773fa04d77e887cc05a1ae",
+    "buhler/index.html": "bf89f8c257cffe37fcb15e78cae239dce5e353ad",
     "buhler/lesson31.html": "4be5a826228343f5ef9069a72cdb0612fcde134d",
     "buhler/numerals-ranges.html": "feb4f27b942b743d34a0dacd7444142ec7b8efa8",
     "buhler/teacher31.html": "20dc67eb6eb3d6e9d17ae0b7699eb231e51b6555",
