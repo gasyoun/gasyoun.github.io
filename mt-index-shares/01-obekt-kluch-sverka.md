@@ -1,12 +1,13 @@
-# Паспорт долей девяти классов, часть 1 из 2 — объект, ключ уникальности, сверка
+# Паспорт долей девяти классов, часть 1 из 3 — объект, ключ уникальности, сверка
 
 _к.ф.н. М.Ю. Гасунс · [оглавление](README.md)_
 
 ## §1. Проверяемый объект и ревизии
 
 - HTML, закреплённая ревизия: [mt/doklad-15-min.html @ `2cc7ffe`, секция `#classes`, стр. 88–101](https://github.com/gasyoun/gasyoun.github.io/blob/2cc7ffe40e5544af13dbfea2f1fff02ab8bd523e/mt/doklad-15-min.html#L88-L101) — девять классов A–I, знаменатель «464 уникальные строки», оговорка о знаменателе и cue «99,9%» присутствуют.
-- [PR #163](https://github.com/gasyoun/gasyoun.github.io/pull/163) (merged, `cf1ce13`) вписал ту же таблицу в [zalizniak-2026/doklad-15-min.html](https://github.com/gasyoun/gasyoun.github.io/blob/master/zalizniak-2026/doklad-15-min.html); секция таблицы (стр. 88–101) побайтово совпадает с mt-версией закреплённой ревизии (проверено diff по обеим рабочим копиям).
-- Первичный источник знаменателя: [RESULTS_BOOK_VS_ELEMENTY_TEXT_COMPARISON_2026-12-16.md @ `d36902e`](https://github.com/gasyoun/BookIndex/blob/d36902e83466bfa526098d5d2d9c10b2d8398df1/docs/RESULTS_BOOK_VS_ELEMENTY_TEXT_COMPARISON_2026-12-16.md), sha256 файла `33fa8b0fff8c29da7a771706cd4ff73169f6175558dd5b88727510c62fb307a3`.
+- [PR #163](https://github.com/gasyoun/gasyoun.github.io/pull/163) (merged 18-12-2026; головной коммит PR `cf1ce13`, в `master` вошёл squash-коммитом `62705b63`) вписал ту же таблицу в [zalizniak-2026/doklad-15-min.html](https://github.com/gasyoun/gasyoun.github.io/blob/master/zalizniak-2026/doklad-15-min.html); секция таблицы (стр. 88–101) побайтово совпадает с mt-версией закреплённой ревизии — sha256 секции `c79b3ce6dfbc14ae` с обеих сторон (перепроверено 28-12-2026 по `origin/master`).
+- Первичный источник знаменателя: [RESULTS_BOOK_VS_ELEMENTY_TEXT_COMPARISON_2026-12-16.md @ `d36902e`](https://github.com/gasyoun/BookIndex/blob/d36902e83466bfa526098d5d2d9c10b2d8398df1/docs/RESULTS_BOOK_VS_ELEMENTY_TEXT_COMPARISON_2026-12-16.md) — 262 112 Б, 1376 строк, sha256 файла `18afe238608bf024885ba8b136e4630a7af61222da65b632e9836641e6d545d4` (git-blob `fcda52490cacd196202415189b911409d3e0409e`). Это же значение печатает скрипт §6 (`source sha256[:16] = 18afe238608bf024`); файл не менялся от `d36902e` до `origin/main` на 28-12-2026.
+- _Правка 28-12-2026:_ в первой редакции здесь стоял sha256 `33fa8b0f…` — значение не воспроизводится: raw GitHub и `git cat-file` по закреплённой ревизии дают `18afe238…`; варианты с CRLF, BOM, NFC/NFKC и UTF-16 — тоже не `33fa8b0f…`. Ошибочная запись заменена; на пересчёт строк она не влияла — скрипт всегда считал по закреплённому URL и печатал верный отпечаток.
 - Prior art: `REUSE_MAP.md`/`FINDINGS.md` в репозитории отсутствуют (проверено); прецедент размещения — рабочий материал H9114 в [mt-source-register/](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-source-register/README.md) (тот же шаблон «материал к закреплённой ревизии, вне навигации»).
 
 ## §2. Ключ уникальности (обоснование из источника)
