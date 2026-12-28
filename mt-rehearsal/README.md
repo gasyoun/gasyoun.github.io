@@ -8,8 +8,9 @@ _к.ф.н. М.Ю. Гасунс_
 
 | Часть | Содержание |
 |---|---|
-| [01-karta-repeticii.md](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/01-karta-repeticii.md) | §1 источник и ревизии, §2 обе версии с отделёнными ремарками, §3 правило счёта, §4 хронометраж и границы 2:15 / 4:30, §5 лишняя минута, §6 бланк двух замеров, §7 вопрос слушателю |
-| [02-protokol-proverki.md](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/02-protokol-proverki.md) | §8 границы проверки, §9 протокол автопроверки (команды, коды выхода, отрицательные контроли, скрипт), §10 независимая проверка другой моделью |
+| [01-karta-repeticii.md](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/01-karta-repeticii.md) | §1 источник и ревизии, §2 обе версии с отделёнными ремарками, §3 правило счёта, §4 хронометраж и границы 2:15 / 4:30, §5 лишняя минута, §6 бланк двух замеров, §7 вопрос слушателю, §8 границы проверки |
+| [02-protokol-proverki.md](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/02-protokol-proverki.md) | §9 протокол автопроверки: команды, коды выхода, отрицательные контроли, скрипт |
+| [03-nezavisimaya-proverka.md](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/03-nezavisimaya-proverka.md) | §10 независимая проверка другой моделью: её числа против заявленных, вердикт, непроверенное |
 
 Главное: полный текст двух блоков держит границу 4:30 только при темпе не ниже 87 слов в минуту; короткая заготовка при 80 освобождает 2:19; лишняя минута при пограничном темпе всего доклада (85,2) уводит финал на 16:00. Записи выступления нет, замеры и ответ слушателя оставлены пустыми.
 

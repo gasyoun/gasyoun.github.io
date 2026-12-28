@@ -1,17 +1,8 @@
-# Карточка репетиции первых 4:30 доклада о Зализняке, часть 2 из 2 — границы, протокол, независимая проверка
+# Карточка репетиции первых 4:30 доклада о Зализняке, часть 2 из 3 — протокол и скрипт проверки
 
 _Created: 28-12-2026 · Last updated: 28-12-2026_
 
 _к.ф.н. М.Ю. Гасунс_ · [оглавление](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/README.md) · [часть 1](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/01-karta-repeticii.md)
-
-## §8. Границы проверки
-1. Записи выступления нет: фактический темп и фактическое время не измерены, все секунды — расчёт по модели §3.
-2. Темпы 80 и 120 — края среднего диапазона, не норма докладчика. При 100 сл/мин полный текст двух блоков даёт 3:59 (345 × 0,6 + 32 с), запас к 4:30 — 31 с.
-3. Паузы блоков 3–7 (61 с из 93) — допущение по ремаркам; страница задаёт время только для догадок в блоке 1.
-4. Чистые числа (2005, 2017, 266 дважды) не посчитаны: вслух это до 12 слов, около +9 с при 80 сл/мин.
-5. Показ книги и чтение эпиграфа учтены постоянными 3 с, отдельно не замерялись.
-6. Статья «Темп речи» Большой российской энциклопедии подтверждена только по поисковой выдаче: прямая загрузка дала редирект. Опора — два источника из §3, проверенных напрямую.
-7. Смешанная версия (полный первый блок с коротким вторым) не составлялась: в задаче ровно один сокращённый вариант.
 
 ## §9. Протокол автоматической проверки
 
@@ -21,7 +12,11 @@ _к.ф.н. М.Ю. Гасунс_ · [оглавление](https://github.com/gas
 D="${TMPDIR:-/tmp}"
 sed -n '/^```python$/,/^```$/p' mt-rehearsal/02-protokol-proverki.md | sed '1d;$d' > "$D/mt_rehearsal_check.py"
 python3 "$D/mt_rehearsal_check.py" --master --self-test; echo "exit=$?"    # расчёт, лишняя минута, 4 мутации, сверка с master
-python3 "$D/mt_rehearsal_check.py" --card mt-rehearsal/01-karta-repeticii.md; echo "exit=$?"    # тексты в карте совпадают с источником
+python3 "$D/mt_rehearsal_check.py" --card mt-rehearsal/01-karta-repeticii.md; echo "exit=$?"    # тексты в карте построчно равны разметке
+sed 's/ надо прочитать камень\. (7)$/ надо прочитать камень./' mt-rehearsal/01-karta-repeticii.md > "$D/bad1.md"
+python3 "$D/mt_rehearsal_check.py" --card "$D/bad1.md"; echo "exit=$?"                 # контроль: убран счётчик слов, ждём 3
+awk '/^## §3/{print "А1 полный 0:00–2:15: слова 125 (+эпиграф 16), ремарок 3, пауз 25 с"} {print}' mt-rehearsal/01-karta-repeticii.md > "$D/bad2.md"
+python3 "$D/mt_rehearsal_check.py" --card "$D/bad2.md"; echo "exit=$?"                 # контроль: лишняя строка отчёта, ждём 3
 python3 "$D/mt_rehearsal_check.py" --emit                                   # разметка обеих версий построчно
 ```
 
@@ -30,8 +25,10 @@ python3 "$D/mt_rehearsal_check.py" --emit                                   # р
 | Команда | Код выхода | Итог |
 |---|---|---|
 | `--master --self-test` | 0 | `RESULT: PASS`; эталон совпал; границы непрерывны; план 1146 слов, 93 с пауз, пограничный темп 85,2 сл/мин; лишняя минута даёт 16:00; `ОТРИЦАТЕЛЬНЫЕ КОНТРОЛИ: обнаружено 4 из 4`; `master: совпадает с PIN` |
-| `--card mt-rehearsal/01-karta-repeticii.md` | 0 | `ПОЛНОТА КАРТЫ: все сегменты обеих версий на месте` |
-| скрипт, извлечённый командой выше, против исходника | 0 | `diff` пуст; sha256 извлечённого `ed542d9fa9ea19f13c90be83f3db2d373b003ba4563ed89435df38b27b9e7897` |
+| `--card mt-rehearsal/01-karta-repeticii.md` | 0 | `ПОЛНОТА КАРТЫ: 20 строк текстов совпадают с разметкой построчно` |
+| `--card` на копии без счётчика слов в одной строке (`bad1.md`) | 3 | `РАСХОЖДЕНИЕ: потеряно 2, лишних 2` |
+| `--card` на копии с врезанной строкой отчёта (`bad2.md`) | 3 | `РАСХОЖДЕНИЕ: потеряно 0, лишних 1` |
+| скрипт, извлечённый командой выше, против исходника | 0 | `diff` пуст; sha256 извлечённого `615c243c65b06a831053774b8086dd853c4a8e9088f79b6bf4ed95365949c3ac` |
 
 Отрицательные контроли (внутри `--self-test`, каждая мутация источника обязана быть замеченной):
 
@@ -42,7 +39,9 @@ python3 "$D/mt_rehearsal_check.py" --emit                                   # р
 | эпиграф не читается (ремарка заменена на «Пауза») | А1: −16 слов, −3 с | обнаружена |
 | все паузы отброшены | запасы к 2:15 и 4:30 | обнаружена |
 
-Контроль контроля: немутантный источник даёт код 0, то есть проверка не падает «всегда». Эталон `REF` посчитан вручную по правилу §3 части 1 до первого прогона скрипта (А1: 7 + 30 + 34 + 41 + 13 = 125; В1: 7 + 35 + 19 = 61). Первый прогон вскрыл единственное расхождение: чистые числа не считаются (204, а не 207; 65, а не 66) — правило зафиксировано, эталон поправлен.
+Проверка карты двусторонняя: тексты версий в части 1 должны построчно равняться разметке `--emit`, лишняя строка тоже проваливает её. Так в черновике была поймана и убрана врезка отчёта скрипта в блок В2 (строки 71–113): односторонней проверки «всё на месте» такой мусор не виден.
+
+Контроль контроля: немутантный источник даёт код 0, то есть проверка не падает «всегда». Эталон `REF` посчитан вручную по правилу §3 части 1 до первого прогона скрипта (А1: 7 + 30 + 34 + 41 + 13 = 125; В1: 7 + 35 + 19 = 61). Отладка: первый прогон дал расхождения по двум причинам — дефект скрипта (название блока короткой заготовки попало в произносимое) и неучтённые в ручном счёте чистые числа (204, а не 207; 65, а не 66). Обе устранены, правило зафиксировано.
 
 ```python
 #!/usr/bin/env python3
@@ -175,21 +174,34 @@ def verify(html, pauses=PAUSES):
     return same and cont and fits and not any(lost.values()), r, L
 
 
+def markup(short, full):
+    """Построчная разметка обеих версий: (блок, строка)."""
+    return [("%s%d" % (name, k + 1), "[%s] (пауза %d с)" % (t, sum(v for q, v in PAUSES.items() if q in t)) if c
+             else "%s (%d)" % (bare(t), words(t)))
+            for name, bl in (("А", full), ("В", short)) for k in (0, 1) for c, t in bl[k]]
+
+
 def emit(short, full):
-    for name, bl in (("А", full), ("В", short)):
-        for k in (0, 1):
-            print("#### %s%d" % (name, k + 1))
-            for cue, text in bl[k]:
-                if cue: print("[%s] (пауза %d с)" % (text, sum(v for q, v in PAUSES.items() if q in text)))
-                else: print("%s (%d)" % (bare(text), words(text)))
+    last = None
+    for b, line in markup(short, full):
+        if b != last: print("#### " + b); last = b
+        print(line)
 
 
-def card(path, blocks):
-    txt = " ".join(open(path, encoding="utf-8").read().split())
-    miss = [t[:40] for b in blocks for cue, t in b if (t if cue else bare(t)) not in txt]
-    for t in miss: print("   В КАРТЕ НЕТ: " + t)
-    print("ПОЛНОТА КАРТЫ: " + ("все сегменты обеих версий на месте" if not miss else "не хватает %d" % len(miss)))
-    return not miss
+def card(path, short, full):
+    """Тексты версий в карте построчно равны разметке: ничего не потеряно и ничего лишнего."""
+    want = [l for _, l in markup(short, full)]
+    txt = open(path, encoding="utf-8").read().splitlines()
+    a = next(i for i, l in enumerate(txt) if l.startswith("### Действующий текст"))
+    b = next(i for i, l in enumerate(txt) if l.startswith("## §3"))
+    have = [l.strip().strip("*").strip() for l in txt[a:b]
+            if l.strip() and not l.startswith("#") and not re.match(r"\*\*[АВ]\d\. ", l)]
+    ok = have == want
+    print("ПОЛНОТА КАРТЫ: " + ("%d строк текстов совпадают с разметкой построчно" % len(want) if ok else
+          "РАСХОЖДЕНИЕ: потеряно %d, лишних %d (первое лишнее: %s)" % (
+              sum(w not in have for w in want), sum(h not in want for h in have),
+              next((h[:40] for h in have if h not in want), "-"))))
+    return ok
 
 
 def self_test(html):
@@ -223,7 +235,7 @@ def main(argv):
     epi, short, full, _, _ = parse(html)
     if "--emit" in argv: emit(short, full)
     ok, _, L = verify(html); print("\n".join(L))
-    if "--card" in argv: ok = card(argv[argv.index("--card") + 1], full[:2] + short[:2]) and ok
+    if "--card" in argv: ok = card(argv[argv.index("--card") + 1], short, full) and ok
     print("RESULT: " + ("PASS" if ok else "FAIL"))
     if "--self-test" in argv: ok = self_test(html) and ok
     if "--master" in argv and ok:
@@ -241,6 +253,3 @@ if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
 ```
 
-## §10. Независимая проверка другой моделью
-
-Независимая проверка запущена 28-12-2026: модель `moonshotai/kimi-k3.1-pro` (бесплатный маршрут), только открытые источники, свой счётчик без обращения к функциям скрипта. Результат будет дописан ниже.
