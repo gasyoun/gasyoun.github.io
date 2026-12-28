@@ -1,4 +1,4 @@
-# Паспорт долей девяти классов, часть 2 из 2 — протокол, независимая перепроверка, границы
+# Паспорт долей девяти классов, часть 2 из 3 — протокол, независимая перепроверка, границы
 
 _к.ф.н. М.Ю. Гасунс · [оглавление](README.md)_
 
@@ -15,6 +15,10 @@ python3 /tmp/mt_index_shares_check.py --self-test; echo "exit=$?"   # → exit=0
 ```
 
 Фактический прогон 28-12-2026 (источник по сети; sha256 в §1 части [01](01-obekt-kluch-sverka.md)): единственный исключённый пункт-указатель — `- (Купюры обвязки публикации — см. класс I.)` (лекция 04, A); все девять классов совпали с эталоном (таблица §3 воспроизведена построчно), total 464/464, сумма округлённых 99,9%, `RESULT: PASS`, `exit=0`.
+
+Повторный прогон 28-12-2026 при закрытии задания (скрипт извлечён из `origin/master`, источник по сети, `source sha256[:16] = 18afe238608bf024`): вывод совпал построчно, `RESULT: PASS`, `exit=0`; `--self-test` → `MUTATION-CONTROL: DETECTED (A 34→33; mismatch exit)`, `DUP-CONTROL: STABLE (shares unchanged; duplicate flagged: 1)`, `exit=0`. Якорь отрицательного контроля сверен по источнику: строка «1. «Хорошо, а теперь давайте посмотрим первый слайд.»» встречается в документе ровно один раз — лекция 07, класс A (строка 861).
+
+Дополнительная пара контролей другого класса (исполнитель, 28-12-2026; `src.md` — скачанный источник): неизменённый файл `--file src.md` → `exit=0`; копия с удалённой одной строкой класса I (`sed '201d' src.md > mut_I.md`, `--file mut_I.md`) → `I | 47 | 48 <-- MISMATCH`, `RESULT: FAIL`, `exit=3`. На ней же найдено и исправлено: в режиме `--file` скрипт печатал закреплённый URL рядом с отпечатком чужого файла. Теперь рядом с отпечатком стоит то, что реально прочитано (`url …` или `file …`); сетевой вывод не изменился.
 
 ```python
 #!/usr/bin/env python3
@@ -53,9 +57,12 @@ def is_pointer(raw):
 
 
 def load_text(argv):
+    """-> (text, label); the label names what was ACTUALLY read, so the printed
+    fingerprint is never sitting next to a URL whose content it is not."""
     if "--file" in argv:
-        return open(argv[argv.index("--file") + 1], encoding="utf-8").read()
-    return urllib.request.urlopen(PINNED_URL, timeout=60).read().decode("utf-8")
+        path = argv[argv.index("--file") + 1]
+        return open(path, encoding="utf-8").read(), "file " + path
+    return urllib.request.urlopen(PINNED_URL, timeout=60).read().decode("utf-8"), "url " + PINNED_URL
 
 
 def parse(text):
@@ -113,14 +120,14 @@ def share(n):
 def main():
     argv = sys.argv
     if "--self-test" not in argv:
-        text = load_text(argv)
+        text, src = load_text(argv)
         lectures, dups = parse(text)
         if dups:
             print("DUP-FAIL: duplicate identical rows in one section:", dups)
             return 5
         counts, excluded = apply_convention(lectures)
         sha = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
-        print("source sha256[:16] =", sha, "url =", PINNED_URL)
+        print("source sha256[:16] =", sha, src)
         print("excluded pointer bullets (not rows of the razbor):", len(excluded), excluded)
         print("class | recount | expect | share (denominator %d)" % TOTAL)
         ok = True
@@ -133,15 +140,18 @@ def main():
         print("total | %7d | %6d | %s" % (tot, TOTAL, share(tot)))
         rounded = sum(round(counts[c] / TOTAL * 1000) / 10 for c in CLASSES)
         print(("sum of rounded shares = %.1f%% (HTML cue: 99,9%%)" % rounded).replace(".", ","))
-        print(("oral claims: F=%d → %.2f%% («почти каждая пятая», 20%%, Δ=%.2f п.п.); "
-               "D=%d → %.2f%% («шесть из ста», 6%%)" % (
-                   counts["F"], counts["F"] / TOTAL * 100, 20 - counts["F"] / TOTAL * 100,
-                   counts["D"], counts["D"] / TOTAL * 100)).replace(".", ","))
+        f_pct, d_pct = counts["F"] / TOTAL * 100, counts["D"] / TOTAL * 100
+        # decimal comma only inside the numbers — the literal «п.п.» keeps its periods
+        print(("oral claims: F=%d → %s%% («почти каждая пятая», 20%%, Δ=%s п.п.); "
+               "D=%d → %s%% («шесть из ста», 6%%)" % (
+                   counts["F"], ("%.2f" % f_pct).replace(".", ","),
+                   ("%.2f" % (20 - f_pct)).replace(".", ","),
+                   counts["D"], ("%.2f" % d_pct).replace(".", ","))))
         print("RESULT:", "PASS" if ok and tot == TOTAL else "FAIL")
         return 0 if ok and tot == TOTAL else 3
 
     # ---- negative control: mutated copy must be DETECTED (exit 3) ----
-    text = load_text(argv)
+    text, _ = load_text(argv)
     m = re.search(r"^1\. «Хорошо, а теперь давайте посмотрим первый слайд.».*$", text, re.M)
     if not m:
         print("MUTATION-CONTROL INCONCLUSIVE: anchor row not found")
@@ -180,7 +190,18 @@ if __name__ == "__main__":
 
 ## §7. Независимая перепроверка (другая модель)
 
-Выполнена советом (модель отличается от исполнителя GLM), фоновая сессия `ses_d45fff5c3ffeqSd7MUo5HMHy1b`, 28-12-2026, по тому же закреплённому URL из открытых источников; перепроверяющая модель получила только задание, без чисел исполнителя.
+### 7.1 Перепроверка 28-12-2026 и уточнение её происхождения (правка 28-12-2026)
+
+Выполнена субагентом в фоновой сессии `ses_d45fff5c3ffeqSd7MUo5HMHy1b`, 28-12-2026, по тому же закреплённому URL из открытых источников. При закрытии задания журнал сессии сверен с формулировками первой редакции этого пункта — две из них неточны и отменяются:
+
+- «модель отличается от исполнителя GLM» — неверно: перепроверка шла на `glm-5.3-flash` (zai), то есть на модели того же семейства GLM, что и исполнитель. Другая версия, а не другая модель.
+- «перепроверяющая модель получила только задание, без чисел исполнителя» — неверно для лекции 01: в задании было сказано, что секция A лекции 01 содержит 4 пункта и что строка с датой перенесена в колонтитул, а не изъята. Это и есть число лекции 01 и ответ по границе A/I.
+
+Что в этой перепроверке независимо: счёт по лекциям 02–10 (9 · 8 · 1 · 1 · 0 · 5 · 4 · 1 · 1) — механическим пересчётом по источнику; сверка с десятью сводными таблицами; находка по лекции 08 (та же схема переноса даты 13.02.2015 в колонтитул; строгий счёт «только изъятые» = 32), которой в задании не было; разбор пунктов 2–4 блока.
+
+Числа от этого не меняются: 34 как перечислено, 3 из 4 подлинных изъятий в блоке лекции 01. Меняется сила доказательства — слепым образом эта перепроверка подтверждает лекции 02–10 и находку по лекции 08, а лекцию 01 — нет. Слепая перепроверка другим семейством моделей выполнена при закрытии задания: [часть 03](03-slepaya-pereproverka.md), §10.
+
+Результаты перепроверки:
 
 - Правило перепроверки: одна строка = один нумерованный пункт секции класса A; указательные буллеты, итоговые примечания и строки сводных таблиц не считаются; форматы заголовков учтены (`#### (A)`, `### A.`, `### A —`).
 - Пер-лекционный итог по классу A (как перечислено в секциях): 01:4 · 02:9 · 03:8 · 04:1 · 05:1 · 06:0 · 07:5 · 08:4 · 09:1 · 10:1 → **34**; все десять производных цифр сводных таблиц источника сошлись с прямым подсчётом (L01 «A=0, A/I=4», L04 «1 + 3 обвязочных → I», L06 «купюр нет» и т. д.).
