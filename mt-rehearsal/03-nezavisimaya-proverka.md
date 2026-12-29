@@ -1,6 +1,6 @@
-# Карточка репетиции первых 4:30 доклада о Зализняке, часть 3 из 3 — независимая проверка
+# Карточка репетиции первых 4:30 доклада о Зализняке, часть 3 из 4 — независимая проверка
 
-_Created: 28-12-2026 · Last updated: 28-12-2026_
+_Created: 28-12-2026 · Last updated: 29-12-2026_
 
 _к.ф.н. М.Ю. Гасунс_ · [оглавление](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/README.md) · [часть 1](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/01-karta-repeticii.md) · [часть 2](https://github.com/gasyoun/gasyoun.github.io/blob/master/mt-rehearsal/02-protokol-proverki.md)
 
