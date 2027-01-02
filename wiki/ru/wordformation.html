@@ -49,9 +49,9 @@
   <div class="fsrcbar" id="srcbar"></div>
   <div class="toolbar" style="margin-top:22px">
     <span class="tabs" id="viewtabs">
-      <button type="button" class="tab on" data-view="affixes">Пратьяя</button>
-      <button type="button" class="tab" data-view="samasa">Самаса</button>
-      <button type="button" class="tab" data-view="compounds">Композиты</button>
+      <button type="button" class="tab on" data-view="affixes" aria-pressed="true">Пратьяя</button>
+      <button type="button" class="tab" data-view="samasa" aria-pressed="false">Самаса</button>
+      <button type="button" class="tab" data-view="compounds" aria-pressed="false">Композиты</button>
     </span>
     <input type="search" id="q" placeholder="Аффикс, функция, термин самасы…" aria-label="Поиск по словообразованию">
     <select id="group" aria-label="Все группы"></select>
@@ -290,7 +290,11 @@
     var b = e.target.closest('.tab');
     if (!b) return;
     view = b.getAttribute('data-view') || 'affixes';
-    this.querySelectorAll('.tab').forEach(function (t) { t.classList.toggle('on', t === b); });
+    this.querySelectorAll('.tab').forEach(function (t) {
+      var selected = t === b;
+      t.classList.toggle('on', selected);
+      t.setAttribute('aria-pressed', String(selected));
+    });
     document.getElementById('q').value = '';
     render();
   });
